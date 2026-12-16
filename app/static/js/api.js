@@ -7,6 +7,7 @@ export async function api(path, { method = "GET", body } = {}) {
     headers: { "Content-Type": "application/json", "X-CSRFToken": token },
     body: body ? JSON.stringify(body) : undefined,
   });
-  if (!response.ok) throw new Error(`Request failed (${response.status})`);
-  return response.json();
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+  return data;
 }

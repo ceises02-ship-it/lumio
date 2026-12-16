@@ -23,10 +23,12 @@
       </form>
     </header>
     <main id="content" tabindex="-1">
+      {% block main %}
       <section class="card">
         <h2>Nothing here yet</h2>
         <p>{{ title }} gets its features in Phase {{ phase }}.</p>
       </section>
+      {% endblock %}
     </main>
   </div>
 </div>

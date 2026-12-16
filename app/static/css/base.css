@@ -49,3 +49,9 @@ main:not(.landing) { padding: 0 var(--space) var(--space); }
   background: var(--surface); color: var(--text); border: 1px solid currentColor;
   border-radius: var(--radius); }
 .account { margin-left: auto; display: flex; align-items: center; gap: .75rem; min-width: 0; }
+
+main .card { margin-bottom: var(--space); }
+main label { display: block; margin-bottom: .75rem; }
+#list { list-style: none; padding: 0; }
+#list li { border-top: 1px solid var(--sage); padding: 1rem 0; }
+#list .button { margin-right: .5rem; }
