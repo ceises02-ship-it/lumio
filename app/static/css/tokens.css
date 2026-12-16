@@ -1,0 +1,13 @@
+:root {
+  --ivory: #F7F5F0;
+  --lavender: #DCD6F7;
+  --sage: #A8BDA5;
+  --navy: #26354A;
+  --rose: #E9BFC2;
+  --white: #FFFFFF;
+  --bg: var(--ivory);
+  --text: var(--navy);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #171F2C; --text: #ECEAF5; }
+}
