@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Lumio{% endblock %}
+{% block content %}
+<main class="landing">
+  <h1>{{ title }}</h1>
+  {% for message in get_flashed_messages() %}<p role="alert">{{ message }}</p>{% endfor %}
+  <form class="card" method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {% for field in form if field.type not in ("CSRFTokenField", "SubmitField") %}
+      <p>{{ field.label }}{{ field(class="input") }}
+        {% for error in field.errors %}<small role="alert">{{ error }}</small>{% endfor %}</p>
+    {% endfor %}
+    {{ form.submit(class="button") }}
+  </form>
+  {% if title == "Log in" %}
+    <p>New here? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+  {% else %}
+    <p>Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+  {% endif %}
+</main>
+{% endblock %}

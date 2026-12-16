@@ -1,4 +1,5 @@
 from flask import Blueprint, abort, render_template
+from flask_login import login_required
 
 bp = Blueprint("main", __name__)
 
@@ -22,6 +23,7 @@ def landing():
 
 
 @bp.get("/<slug>")
+@login_required
 def page(slug):
     if slug not in PAGES:
         abort(404)

@@ -16,6 +16,11 @@
     <header class="topbar">
       <button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button>
       <h1>{{ title }}</h1>
+      <form class="account" method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <span>{{ current_user.display_name }}</span>
+        <button class="button">Log out</button>
+      </form>
     </header>
     <main id="content" tabindex="-1">
       <section class="card">

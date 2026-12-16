@@ -44,3 +44,8 @@ main:not(.landing) { padding: 0 var(--space) var(--space); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+.input { display: block; width: 100%; font: inherit; padding: .5rem; margin-top: .25rem;
+  background: var(--surface); color: var(--text); border: 1px solid currentColor;
+  border-radius: var(--radius); }
+.account { margin-left: auto; display: flex; align-items: center; gap: .75rem; min-width: 0; }
