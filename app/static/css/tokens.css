@@ -5,9 +5,16 @@
   --navy: #26354A;
   --rose: #E9BFC2;
   --white: #FFFFFF;
+
   --bg: var(--ivory);
+  --surface: var(--white);
   --text: var(--navy);
+  --nav-bg: var(--navy);
+  --nav-text: var(--ivory);
+  --radius: .75rem;
+  --space: 1.25rem;
+  --font: "Lexend", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #171F2C; --text: #ECEAF5; }
+  :root { --bg: #141B27; --surface: #1F2939; --text: #ECEAF5; --nav-bg: #0F1520; }
 }

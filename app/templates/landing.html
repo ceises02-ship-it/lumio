@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% block content %}
-<main>
+<main class="landing">
   <h1>Lumio</h1>
   <p class="tagline">Learn. Focus. Grow.</p>
   <p>One place for your assignments, study time and notes. We are still building it.</p>
+  <a class="button" href="{{ url_for('main.page', slug='dashboard') }}">Open dashboard</a>
 </main>
 {% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Lumio{% endblock %}
+{% block content %}
+<a class="skip" href="#content">Skip to content</a>
+<div class="shell">
+  <nav class="sidebar" id="sidebar" aria-label="Main">
+    <p class="brand">Lumio<small>Learn. Focus. Grow.</small></p>
+    <ul>
+      {% for key, item in pages.items() %}
+      <li><a href="{{ url_for('main.page', slug=key) }}"
+             {% if key == slug %}aria-current="page"{% endif %}>{{ item[0] }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div>
+    <header class="topbar">
+      <button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button>
+      <h1>{{ title }}</h1>
+    </header>
+    <main id="content" tabindex="-1">
+      <section class="card">
+        <h2>Nothing here yet</h2>
+        <p>{{ title }} gets its features in Phase {{ phase }}.</p>
+      </section>
+    </main>
+  </div>
+</div>
+{% endblock %}

@@ -1,7 +1,46 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text);
-  font: 1rem/1.6 system-ui, sans-serif; }
-main { max-width: 40rem; margin: 0 auto; padding: 4rem 1.25rem; overflow-wrap: anywhere; }
-h1 { font-size: 3rem; line-height: 1.1; margin: 0; }
-.tagline { font-size: 1.5rem; margin-top: .5rem; }
-:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  font: 1rem/1.6 var(--font); overflow-wrap: anywhere; }
+h1, h2 { line-height: 1.2; margin: 0; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+.landing { max-width: 40rem; margin: 0 auto; padding: 4rem var(--space); }
+.landing h1 { font-size: 3rem; }
+.tagline { font-size: 1.5rem; }
+.button, .menu { display: inline-block; background: var(--lavender); color: var(--navy);
+  border: 0; border-radius: var(--radius); padding: .6rem 1rem; font: inherit;
+  text-decoration: none; cursor: pointer; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 3; background: var(--surface); padding: .5rem 1rem; }
+
+.shell { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: 100vh; }
+.sidebar { background: var(--nav-bg); color: var(--nav-text); padding: var(--space); }
+.brand { font-size: 1.6rem; font-weight: 600; margin-top: 0; }
+.brand small { display: block; font-size: .8rem; font-weight: 400; }
+.sidebar ul { list-style: none; margin: 0; padding: 0; }
+.sidebar a { display: block; padding: .6rem .8rem; border-radius: var(--radius); text-decoration: none; }
+.sidebar a:hover { text-decoration: underline; }
+.sidebar a[aria-current="page"] { background: var(--lavender); color: var(--navy); font-weight: 600; }
+
+.topbar { display: flex; align-items: center; gap: 1rem; padding: var(--space); }
+main:not(.landing) { padding: 0 var(--space) var(--space); }
+.card { background: var(--surface); border-radius: var(--radius); padding: var(--space);
+  border-top: .4rem solid var(--sage); }
+.menu { display: none; }
+
+@media (max-width: 48rem) {
+  .shell { display: block; }
+  .menu { display: inline-block; }
+  .sidebar { position: fixed; inset: 0 auto 0 0; width: min(16rem, 85vw); z-index: 2;
+    overflow-y: auto; visibility: hidden; transform: translateX(-100%);
+    transition: transform .2s, visibility .2s; }
+  .sidebar.open { visibility: visible; transform: none; }
+  .topbar { position: sticky; top: 0; background: var(--bg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
