@@ -1,5 +1,6 @@
 from dotenv import load_dotenv
 from flask import Flask
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 load_dotenv()  # must run before Config reads the environment
 
@@ -9,6 +10,8 @@ from .extensions import csrf, db, limiter, login_manager, migrate
 
 def create_app(overrides=None):
     app = Flask(__name__)
+    # The host sits in front of the app; this recovers the visitor's real address.
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
     app.config.from_object(Config)
     app.config.update(overrides or {})
     if not app.config["SECRET_KEY"]:
