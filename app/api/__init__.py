@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, time
 
 from flask import Blueprint, abort, request
 from flask_login import current_user
@@ -6,7 +6,7 @@ from sqlalchemy.orm.exc import StaleDataError
 from werkzeug.exceptions import HTTPException
 
 from ..extensions import db
-from ..models import Assignment, Subject, utcnow
+from ..models import Assignment, Event, Subject, utcnow
 
 bp = Blueprint("api", __name__)
 
@@ -128,3 +128,59 @@ def change_assignment(record_id):
         fill(a, data)
     db.session.commit()
     return as_json(a)
+
+
+def event_json(e):
+    def clock(value):
+        return value.strftime("%H:%M") if value else ""
+
+    return {"id": e.id, "version": e.version, "title": e.title, "type": e.type,
+            "subject_id": e.subject_id, "day": e.day.isoformat(),
+            "start_time": clock(e.start_time), "end_time": clock(e.end_time)}
+
+
+def fill_event(e, data):
+    e.title = text(data, "title", 120)
+    if data.get("type") not in ("exam", "class", "study", "other"):
+        abort(400, "Choose a type.")
+    e.type = data["type"]
+    try:
+        e.day = date.fromisoformat(str(data.get("day")))
+        start, end = (time.fromisoformat(data[k]) if data.get(k) else None
+                      for k in ("start_time", "end_time"))
+    except (ValueError, TypeError):
+        abort(400, "Check the date and times.")
+    if end and (not start or end <= start):
+        abort(400, "The end time must be after the start time.")
+    e.start_time, e.end_time = start, end
+    subject_id = data.get("subject_id") or None
+    if subject_id:
+        get_mine(Subject, subject_id)
+    e.subject_id = subject_id
+
+
+@bp.get("/events")
+def list_events():
+    rows = db.session.scalars(mine(Event).order_by(Event.day, Event.start_time))
+    return [event_json(e) for e in rows]
+
+
+@bp.post("/events")
+def add_event():
+    e = Event(user_id=current_user.id)
+    fill_event(e, body())
+    db.session.add(e)
+    db.session.commit()
+    return event_json(e), 201
+
+
+@bp.route("/events/<record_id>", methods=["PUT", "DELETE"])
+def change_event(record_id):
+    e, data = get_mine(Event, record_id), body()
+    check_version(e, data)
+    if request.method == "DELETE":
+        e.soft_delete()
+    else:
+        fill_event(e, data)
+    db.session.commit()
+    return event_json(e)

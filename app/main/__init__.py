@@ -28,6 +28,6 @@ def page(slug):
     if slug not in PAGES:
         abort(404)
     title, phase = PAGES[slug]
-    template = "assignments.html" if slug == "assignments" else "page.html"
+    template = f"{slug}.html" if slug in ("assignments", "calendar") else "page.html"
     return render_template(template, pages=PAGES, slug=slug,
                            title=title, phase=phase)

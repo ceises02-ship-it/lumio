@@ -30,3 +30,11 @@ def test_create_edit_and_privacy(app):
     b = student(app, "b@example.com")
     assert b.get("/api/assignments").get_json() == []
     assert b.delete(url, json=item).status_code == 404
+
+
+def test_events(app):
+    client = student(app, "c@example.com")
+    exam = {"title": "Exam", "type": "exam", "day": "2027-06-01", "start_time": "09:00"}
+    assert client.post("/api/events", json=exam).status_code == 201
+    assert client.post("/api/events", json={**exam, "end_time": "08:00"}).status_code == 400
+    assert len(client.get("/api/events").get_json()) == 1
