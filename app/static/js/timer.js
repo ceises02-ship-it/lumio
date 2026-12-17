@@ -78,7 +78,18 @@ function show() {
   const text = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
   $("#phase").textContent = s.phase === "focus" ? "Focus" : "Break";
   $("#clock").textContent = text;
-  $("#bar").value = 1 - seconds / s.total;
+  const grown = 1 - seconds / s.total;
+  $("#bar").value = grown;
+  // SVG elements have no .hidden property, so toggle the attribute.
+  $("#plant").toggleAttribute("hidden", s.phase !== "focus");
+  $("#cup").toggleAttribute("hidden", s.phase === "focus");
+  $("#stem").style.strokeDashoffset = 0.9 * (1 - grown);
+  for (const leaf of document.querySelectorAll(".leaf")) {
+    leaf.style.opacity = grown >= Number(leaf.dataset.at) ? 1 : 0;
+  }
+  // The coffee is drunk during the break.
+  $("#coffee").setAttribute("y", 78 + 60 * grown);
+  $("#coffee").setAttribute("height", 60 * (1 - grown));
   $("#toggle").textContent = s.endsAt ? "Pause" : s.left < s.total ? "Resume" : "Start";
   $("#finish").hidden = !(state && s.phase === "focus");
   document.title = s.endsAt ? `${text} · Lumio` : "Study Timer · Lumio";

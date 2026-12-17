@@ -106,3 +106,8 @@ h1 { font-size: clamp(1.35rem, 5vw, 2rem); }
   main:not(.landing) { padding: 0 .75rem .75rem; }
   .card { padding: .85rem; }
 }
+
+.scene { width: min(14rem, 70%); height: auto; }
+.leaf { transition: opacity .8s; }
+#stem { transition: stroke-dashoffset .5s linear; }
+#clock { font-size: clamp(2.5rem, 12vw, 4rem); }
