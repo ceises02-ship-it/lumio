@@ -111,3 +111,9 @@ h1 { font-size: clamp(1.35rem, 5vw, 2rem); }
 .leaf { transition: opacity .8s; }
 #stem { transition: stroke-dashoffset .5s linear; }
 #clock { font-size: clamp(2.5rem, 12vw, 4rem); }
+
+summary { font-weight: 600; font-size: 1.15rem; cursor: pointer; }
+.methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0 var(--space); align-items: start; }
+.note-body { white-space: pre-wrap; }
+.rows .button { margin-right: .5rem; }

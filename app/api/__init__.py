@@ -7,7 +7,7 @@ from sqlalchemy.orm.exc import StaleDataError
 from werkzeug.exceptions import HTTPException
 
 from ..extensions import db
-from ..models import Assignment, Event, StudySession, Subject, utcnow
+from ..models import Assignment, Event, Note, StudySession, Subject, utcnow
 
 bp = Blueprint("api", __name__)
 
@@ -225,3 +225,48 @@ def add_session():
     db.session.add(s)
     db.session.commit()
     return session_json(s), 201
+
+
+def note_json(n):
+    return {"id": n.id, "version": n.version, "title": n.title, "body": n.body,
+            "month": n.month, "subject_id": n.subject_id}
+
+
+def fill_note(n, data):
+    n.title = text(data, "title", 120)
+    n.body = text(data, "body", 20000, required=False)
+    try:
+        n.month = date.fromisoformat(f"{data.get('month')}-01").strftime("%Y-%m")
+    except ValueError:
+        abort(400, "Choose a month.")
+    subject_id = data.get("subject_id") or None
+    if subject_id:
+        get_mine(Subject, subject_id)
+    n.subject_id = subject_id
+
+
+@bp.get("/notes")
+def list_notes():
+    rows = db.session.scalars(mine(Note).order_by(Note.updated_at.desc()))
+    return [note_json(n) for n in rows]
+
+
+@bp.post("/notes")
+def add_note():
+    n = Note(user_id=current_user.id)
+    fill_note(n, body())
+    db.session.add(n)
+    db.session.commit()
+    return note_json(n), 201
+
+
+@bp.route("/notes/<record_id>", methods=["PUT", "DELETE"])
+def change_note(record_id):
+    n, data = get_mine(Note, record_id), body()
+    check_version(n, data)
+    if request.method == "DELETE":
+        n.soft_delete()
+    else:
+        fill_note(n, data)
+    db.session.commit()
+    return note_json(n)

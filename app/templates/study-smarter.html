@@ -1,0 +1,21 @@
+{% extends "page.html" %}
+{% block main %}
+{% set methods = [
+ ("🧠", "Active recall", "Pull information out of memory instead of rereading it.", "Close your notes and write everything you know about stacks and queues.", "Read once, close the book, answer from memory, then check the gaps."),
+ ("🔁", "Spaced repetition", "Review material at growing intervals.", "Revisit a topic after 1 day, 3 days, then a week.", "Schedule reviews as study sessions in your calendar."),
+ ("🗣️", "Feynman technique", "Explain an idea in simple words to find what you do not understand.", "Explain recursion to a friend who has never coded.", "Explain it, mark where you get stuck, study that part, try again."),
+ ("🕸️", "Mind mapping", "Draw how ideas connect.", "Put “Networks” in the middle and branch out to the layers.", "Start with one topic, add branches, then link related branches."),
+ ("📝", "Practice testing", "Answer questions under exam-like conditions.", "Do a past paper with a timer.", "Attempt it without notes, mark it, and revise what you missed."),
+ ("🔀", "Interleaving", "Mix related problem types in one session.", "Alternate between sorting, searching and graph questions.", "Choose two or three topics and switch between them.")] %}
+<div class="methods">
+  {% for icon, name, what, example, how in methods %}
+  <details class="card">
+    <summary>{{ icon }} {{ name }}</summary>
+    <p>{{ what }}</p>
+    <p><strong>Example:</strong> {{ example }}</p>
+    <p><strong>Try it:</strong> {{ how }}</p>
+    <a class="button" href="{{ url_for('main.page', slug='timer') }}">Practise with the timer</a>
+  </details>
+  {% endfor %}
+</div>
+{% endblock %}

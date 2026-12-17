@@ -47,3 +47,10 @@ def test_session_saved_once(app):
     assert client.post("/api/sessions", json=session).status_code == 201
     assert client.post("/api/sessions", json=session).status_code == 200  # retry
     assert len(client.get("/api/sessions").get_json()) == 1
+
+
+def test_notes_are_private(app):
+    a = student(app, "e@example.com")
+    note = {"title": "Week 1", "body": "Hello", "month": "2027-02"}
+    assert a.post("/api/notes", json=note).status_code == 201
+    assert student(app, "f@example.com").get("/api/notes").get_json() == []

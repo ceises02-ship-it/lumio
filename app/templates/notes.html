@@ -1,0 +1,20 @@
+{% extends "page.html" %}
+{% block main %}
+<p id="status" role="status"></p>
+<details class="card" id="editor">
+  <summary>➕ Add a note</summary>
+  <form id="note-form">
+    <label>Title <input class="input" name="title" maxlength="120" required></label>
+    <label>Subject <select class="input" name="subject_id"></select></label>
+    <label>Month <input class="input" type="month" name="month" required></label>
+    <label>Note <textarea class="input" name="body" rows="10" maxlength="20000"></textarea></label>
+    <button class="button">Save</button>
+    <button class="button" type="reset">Cancel</button>
+  </form>
+</details>
+<section class="card">
+  <label>Search <input class="input" id="search" type="search"></label>
+  <ul class="rows" id="list"></ul>
+</section>
+<script type="module" src="{{ url_for('static', filename='js/notes.js') }}"></script>
+{% endblock %}
