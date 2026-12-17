@@ -129,3 +129,20 @@ progress.goal { appearance: none; height: 1.25rem; border: 0; border-radius: 1re
 progress.goal::-webkit-progress-bar { background: var(--lavender); }
 progress.goal::-webkit-progress-value { background: var(--sage); }
 progress.goal::-moz-progress-bar { background: var(--sage); }
+
+/* Theme-aware surfaces (these override the earlier colours). */
+.card { border: 1px solid var(--line); border-top: .3rem solid light-dark(#DCD6F7, #8F7FD6);
+  box-shadow: 0 6px 20px light-dark(rgb(38 53 74 / .08), transparent); }
+.stat { color: var(--tile-text); border: 1px solid var(--line); }
+.lavender { background: var(--tile-lavender); }
+.rose { background: var(--tile-rose); }
+.sage { background: var(--tile-sage); }
+.banner { color: var(--tile-text);
+  background: linear-gradient(120deg, light-dark(#DCD6F7, #372C63), light-dark(#E9BFC2, #4A2740)); }
+.button, .menu { background: light-dark(#DCD6F7, #B7A8F2); color: #221C3A; }
+.banner .button { background: light-dark(#26354A, #F4F1FA); color: light-dark(#FFFFFF, #221C3A); }
+.sidebar a[aria-current="page"] { background: light-dark(#DCD6F7, #2F2850);
+  color: light-dark(#26354A, #F4F1FA); }
+progress.goal, progress.goal::-webkit-progress-bar { background: light-dark(#DCD6F7, #2D293C); }
+progress.goal::-webkit-progress-value { background: light-dark(#A8BDA5, #8FD0A6); }
+.bars i { background: light-dark(#A8BDA5, #8FD0A6); }

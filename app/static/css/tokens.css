@@ -1,4 +1,6 @@
+/* light-dark(a, b): a is used in the light theme, b in the dark theme. */
 :root {
+  color-scheme: light dark;
   --ivory: #F7F5F0;
   --lavender: #DCD6F7;
   --sage: #A8BDA5;
@@ -6,15 +8,21 @@
   --rose: #E9BFC2;
   --white: #FFFFFF;
 
-  --bg: var(--ivory);
-  --surface: var(--white);
-  --text: var(--navy);
-  --nav-bg: var(--navy);
-  --nav-text: var(--ivory);
+  --bg: light-dark(#F7F5F0, #121019);
+  --surface: light-dark(#FFFFFF, #1B1825);
+  --text: light-dark(#26354A, #EEEAF6);
+  --line: light-dark(transparent, #2D293C);
+  --nav-bg: light-dark(#26354A, #17141F);
+  --nav-text: #F7F5F0;
+
+  --tile-lavender: light-dark(#DCD6F7, #2A2443);
+  --tile-rose: light-dark(#E9BFC2, #38232F);
+  --tile-sage: light-dark(#A8BDA5, #1D2F29);
+  --tile-text: light-dark(#26354A, #F4F1FA);
+
   --radius: .75rem;
   --space: 1.25rem;
   --font: "Lexend", system-ui, sans-serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #141B27; --surface: #1F2939; --text: #ECEAF5; --nav-bg: #0F1520; }
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

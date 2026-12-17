@@ -20,3 +20,15 @@ class RegisterForm(FlaskForm):
     password = PasswordField("Password (at least 10 characters)",
                              validators=[DataRequired(), Length(min=10, max=128)])
     submit = SubmitField("Create account")
+
+
+class PasswordForm(FlaskForm):
+    current = PasswordField("Current password", validators=[DataRequired(), Length(max=128)])
+    new = PasswordField("New password (at least 10 characters)",
+                        validators=[DataRequired(), Length(min=10, max=128)])
+    submit = SubmitField("Change password")
+
+
+class DeleteForm(FlaskForm):
+    password = PasswordField("Your password", validators=[DataRequired(), Length(max=128)])
+    submit = SubmitField("Delete my account forever")

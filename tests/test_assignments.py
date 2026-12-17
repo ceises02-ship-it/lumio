@@ -63,3 +63,15 @@ def test_goal_and_reminder(app):
     item = client.post("/api/reminders", json=new).get_json()
     client.delete(f"/api/reminders/{item['id']}", json=item)
     assert client.get("/api/reminders").get_json() == []
+
+
+def test_password_export_delete(app):
+    client = student(app, "h@example.com")
+    client.post("/api/subjects", json={"name": "Maths"})
+    assert client.get("/settings").status_code == 200
+    assert "Maths" in client.get("/settings/export").get_data(as_text=True)
+    client.post("/settings/password", data={"current": "long-enough-password", "new": "another-long-one"})
+    client.post("/settings/delete", data={"password": "wrong-password"})
+    assert client.get("/dashboard").status_code == 200
+    client.post("/settings/delete", data={"password": "another-long-one"})
+    assert client.get("/dashboard").status_code == 302
