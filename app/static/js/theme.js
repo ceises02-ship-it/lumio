@@ -14,3 +14,7 @@
     });
   });
 })();
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => { /* the site still works without it */ });
+}

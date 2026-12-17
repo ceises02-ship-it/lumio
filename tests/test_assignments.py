@@ -75,3 +75,9 @@ def test_password_export_delete(app):
     assert client.get("/dashboard").status_code == 200
     client.post("/settings/delete", data={"password": "another-long-one"})
     assert client.get("/dashboard").status_code == 302
+
+
+def test_install_files(app):
+    client = app.test_client()
+    for url in ("/sw.js", "/offline", "/static/manifest.webmanifest", "/static/icons/icon-192.png"):
+        assert client.get(url).status_code == 200

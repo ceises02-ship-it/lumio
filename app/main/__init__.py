@@ -1,4 +1,4 @@
-from flask import Blueprint, abort, render_template
+from flask import Blueprint, abort, current_app, render_template
 from flask_login import login_required
 
 bp = Blueprint("main", __name__)
@@ -20,6 +20,19 @@ PAGES = {
 @bp.get("/")
 def landing():
     return render_template("landing.html")
+
+
+# The service worker must be served from the root to cover the whole site.
+@bp.get("/sw.js")
+def service_worker():
+    response = current_app.send_static_file("sw.js")
+    response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
+@bp.get("/offline")
+def offline():
+    return render_template("offline.html")
 
 
 @bp.get("/<slug>")
