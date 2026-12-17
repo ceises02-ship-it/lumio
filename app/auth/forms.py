@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import EmailField, PasswordField, StringField, SubmitField
+from wtforms import BooleanField, EmailField, PasswordField, StringField, SubmitField
 from wtforms.validators import DataRequired, Email, Length
 
 
@@ -10,6 +10,7 @@ def clean_email(value):
 class LoginForm(FlaskForm):
     email = EmailField("Email", filters=[clean_email], validators=[DataRequired(), Email()])
     password = PasswordField("Password", validators=[DataRequired(), Length(max=128)])
+    remember = BooleanField("Remember me")
     submit = SubmitField("Log in")
 
 

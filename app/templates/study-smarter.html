@@ -1,21 +1,29 @@
 {% extends "page.html" %}
 {% block main %}
 {% set methods = [
- ("🧠", "Active recall", "Pull information out of memory instead of rereading it.", "Close your notes and write everything you know about stacks and queues.", "Read once, close the book, answer from memory, then check the gaps."),
- ("🔁", "Spaced repetition", "Review material at growing intervals.", "Revisit a topic after 1 day, 3 days, then a week.", "Schedule reviews as study sessions in your calendar."),
- ("🗣️", "Feynman technique", "Explain an idea in simple words to find what you do not understand.", "Explain recursion to a friend who has never coded.", "Explain it, mark where you get stuck, study that part, try again."),
- ("🕸️", "Mind mapping", "Draw how ideas connect.", "Put “Networks” in the middle and branch out to the layers.", "Start with one topic, add branches, then link related branches."),
- ("📝", "Practice testing", "Answer questions under exam-like conditions.", "Do a past paper with a timer.", "Attempt it without notes, mark it, and revise what you missed."),
- ("🔀", "Interleaving", "Mix related problem types in one session.", "Alternate between sorting, searching and graph questions.", "Choose two or three topics and switch between them.")] %}
+ ("recall", "Active recall", "Best for definitions and facts.", ["Read one section, then close it.", "Write or say everything you remember.", "Open it and mark what you missed.", "Repeat only the missed parts."], "Rereading feels productive but is not recall."),
+ ("spaced", "Spaced repetition", "Best for remembering until exam week.", ["Study a topic today.", "Test yourself tomorrow.", "Again after 3 days, then 7, then 14.", "Add each review as a calendar study session."], "Cramming it all into one night."),
+ ("feynman", "Feynman technique", "Best for concepts you half understand.", ["Pick one idea, such as recursion.", "Explain it as if to a 12-year-old.", "Notice where you get stuck or use jargon.", "Study that gap and explain again."], "Copying the textbook’s wording."),
+ ("map", "Mind mapping", "Best for seeing how a module fits together.", ["Write the topic in the middle.", "Branch out to the main ideas.", "Add an example to each branch.", "Draw links between related branches."], "Writing full sentences on branches."),
+ ("test", "Practice testing", "Best for exam preparation.", ["Find a past paper or write 10 questions.", "Set the study timer and hide your notes.", "Mark your answers.", "Make a list of weak topics."], "Checking answers while you work."),
+ ("mix", "Interleaving", "Best for maths and problem solving.", ["Choose three related problem types.", "Solve one of each, in turn.", "Name the method before you solve.", "Shuffle the order next time."], "Doing 20 of the same type in a row.")] %}
 <div class="methods">
-  {% for icon, name, what, example, how in methods %}
-  <details class="card">
-    <summary>{{ icon }} {{ name }}</summary>
-    <p>{{ what }}</p>
-    <p><strong>Example:</strong> {{ example }}</p>
-    <p><strong>Try it:</strong> {{ how }}</p>
-    <a class="button" href="{{ url_for('main.page', slug='timer') }}">Practise with the timer</a>
-  </details>
+  {% for key, name, best, steps, avoid in methods %}
+  <article class="card method">
+    <div class="demo {{ key }}" aria-hidden="true">
+      {% if key == "recall" %}<div class="flip"><span>Question?</span><span>Answer!</span></div>
+      {% elif key == "feynman" %}<em>“Self-referential invocation”</em><em>“A function that calls itself”</em>
+      {% elif key == "map" %}<svg viewBox="0 0 200 80"><path class="draw" pathLength="1" d="M100 40L40 15M100 40L160 15M100 40L40 65M100 40L160 65" stroke="currentColor" fill="none"/><circle cx="100" cy="40" r="11"/><circle cx="40" cy="15" r="7"/><circle cx="160" cy="15" r="7"/><circle cx="40" cy="65" r="7"/><circle cx="160" cy="65" r="7"/></svg>
+      {% else %}{% for n in range(4 if key == "spaced" else 3) %}<i style="--n:{{ n }}">{{ {"spaced": ["Day 1","2","5","12"], "test": ["✓","✓","✓"], "mix": ["A","B","C"]}[key][n] }}</i>{% endfor %}{% endif %}
+    </div>
+    <h2>{{ name }}</h2>
+    <p>{{ best }}</p>
+    <details><summary>How to do it</summary>
+      <ol>{% for step in steps %}<li>{{ step }}</li>{% endfor %}</ol>
+      <p><strong>Avoid:</strong> {{ avoid }}</p>
+      <a class="button" href="{{ url_for('main.page', slug='timer') }}">Try it now</a>
+    </details>
+  </article>
   {% endfor %}
 </div>
 {% endblock %}

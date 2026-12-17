@@ -47,7 +47,7 @@ def login():
     if form.validate_on_submit():
         user = find_user(form.email.data)
         if user and user.check_password(form.password.data):
-            login_user(user)
+            login_user(user, remember=form.remember.data)
             return dashboard()
         flash("Email or password is incorrect.")  # never say which one
     return render_template("auth.html", form=form, title="Log in")

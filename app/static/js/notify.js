@@ -9,5 +9,5 @@ async function check() {
     notice.textContent = `🔔 ${due.map((r) => r.title).join(", ")}`;
   } catch { /* offline: try again next minute */ }
 }
-check();
+setTimeout(check, 3000); // let the page load its own data first
 setInterval(check, 60000);

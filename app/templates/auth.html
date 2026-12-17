@@ -1,21 +1,50 @@
 {% extends "base.html" %}
 {% block title %}{{ title }} · Lumio{% endblock %}
 {% block content %}
-<main class="landing">
-  <h1>{{ title }}</h1>
-  {% for message in get_flashed_messages() %}<p role="alert">{{ message }}</p>{% endfor %}
-  <form class="card" method="post" novalidate>
-    {{ form.hidden_tag() }}
-    {% for field in form if field.type not in ("CSRFTokenField", "SubmitField") %}
-      <p>{{ field.label }}{{ field(class="input") }}
-        {% for error in field.errors %}<small role="alert">{{ error }}</small>{% endfor %}</p>
-    {% endfor %}
-    {{ form.submit(class="button") }}
-  </form>
-  {% if title == "Log in" %}
-    <p>New here? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
-  {% else %}
-    <p>Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
-  {% endif %}
+<main class="auth">
+  <section class="auth-form">
+    <a class="logo" href="{{ url_for('main.landing') }}">🌱 Lumio</a>
+    <h1>{{ "Welcome back" if title == "Log in" else "Create your account" }}</h1>
+    <p class="muted">{{ "Please enter your details." if title == "Log in" else "Learn. Focus. Grow." }}</p>
+    {% for message in get_flashed_messages() %}<p role="alert">{{ message }}</p>{% endfor %}
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {% for field in form if field.type not in ("CSRFTokenField", "SubmitField", "BooleanField") %}
+        <p>{{ field.label }}{{ field(class="input") }}
+          {% for error in field.errors %}<small role="alert">{{ error }}</small>{% endfor %}</p>
+      {% endfor %}
+      <p class="options">
+        <label><input type="checkbox" onclick="document.querySelector('#password').type = this.checked ? 'text' : 'password'"> Show password</label>
+        {% if form.remember is defined %}<label>{{ form.remember() }} Remember me</label>{% endif %}
+      </p>
+      {{ form.submit(class="button wide") }}
+    </form>
+    <p class="muted">
+      {% if title == "Log in" %}Don’t have an account? <a href="{{ url_for('auth.register') }}">Sign up</a>
+      {% else %}Already registered? <a href="{{ url_for('auth.login') }}">Log in</a>{% endif %}
+    </p>
+  </section>
+  <section class="auth-art" aria-hidden="true">
+    <svg viewBox="0 0 400 360">
+      <circle cx="200" cy="190" r="140" fill="#B7A8F2"/>
+      <g class="float" fill="none" stroke="#F4F1FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="62" cy="80" r="24"/><path d="M62 66v14l10 8"/>
+        <path d="M305 55q18-10 34 0q16-10 34 0v34q-18-10-34 0q-16-10-34 0zM339 55v34"/>
+        <path d="M200 20l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z"/>
+        <path d="M30 210l10 10 20-22"/>
+      </g>
+      <path d="M150 130q0-62 52-62t52 62q8 56-12 70h-82q-20-18-10-70z" fill="#26354A"/>
+      <circle cx="202" cy="60" r="22" fill="#26354A"/>
+      <circle cx="202" cy="137" r="36" fill="#9A6248"/>
+      <path d="M186 135q5 5 10 0M210 135q5 5 10 0M192 153q10 9 20 0" fill="none" stroke="#26354A" stroke-width="3" stroke-linecap="round"/>
+      <path d="M132 290q0-105 70-105t70 105z" fill="#E9BFC2"/>
+      <path d="M145 215h115l-10 75H155z" fill="#F4F1FA"/><circle cx="203" cy="252" r="10" fill="#A8BDA5"/>
+      <rect x="40" y="288" width="320" height="14" rx="7" fill="#26354A"/>
+      <path d="M302 262h36l-5 26h-26z" fill="#C9877F"/>
+      <path d="M320 262v-30M320 248q-28 2-30-24q28-2 30 24M320 240q28 0 28-28q-28 0-28 28" fill="#A8BDA5" stroke="#5F8560" stroke-width="3"/>
+      <path d="M70 268h56v20H70z" fill="#F2D58A"/><path d="M78 250h52v18H78z" fill="#F4F1FA"/>
+    </svg>
+    <p>Plan it. Focus on it. Watch yourself grow.</p>
+  </section>
 </main>
 {% endblock %}

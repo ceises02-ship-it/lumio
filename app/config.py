@@ -12,9 +12,12 @@ def database_url():
 class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY")
     SQLALCHEMY_DATABASE_URI = database_url()
-    # Reconnect if a sleeping database has dropped the connection.
-    SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
+    # Replace old connections instead of testing one before every request.
+    SQLALCHEMY_ENGINE_OPTIONS = {"pool_recycle": 240}
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
-    # Render sets RENDER itself: online, cookies travel over HTTPS only.
     SESSION_COOKIE_SECURE = bool(os.environ.get("RENDER"))
+    REMEMBER_COOKIE_DURATION = 60 * 60 * 24 * 30  # 30 days, in seconds
+    REMEMBER_COOKIE_HTTPONLY = True
+    REMEMBER_COOKIE_SECURE = SESSION_COOKIE_SECURE
+    REMEMBER_COOKIE_SAMESITE = "Lax"

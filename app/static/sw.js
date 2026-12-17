@@ -1,19 +1,28 @@
-// Caches design files and an offline page. Private pages and data are never cached.
-const CACHE = "lumio-v1";
-const FILES = ["/offline", "/static/css/tokens.css", "/static/css/base.css", "/static/js/theme.js"];
+// Design files come from the phone first and refresh in the background.
+// Private pages and data are never cached.
+const CACHE = "lumio-v2";
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.add("/offline")));
   self.skipWaiting();
 });
 
-// Network first, so updates show at once; the cache is only the fallback.
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
+  const url = new URL(request.url);
   if (request.mode === "navigate") {
     event.respondWith(fetch(request).catch(() => caches.match("/offline")));
-  } else if (FILES.includes(new URL(request.url).pathname)) {
-    event.respondWith(fetch(request).catch(() => caches.match(request)));
+  } else if (url.pathname.startsWith("/static/") || url.hostname.startsWith("fonts.g")) {
+    event.respondWith(caches.open(CACHE).then(async (cache) => {
+      const saved = await cache.match(request);
+      const fresh = fetch(request).then((response) => {
+        if (response.ok || response.type === "opaque") cache.put(request, response.clone());
+        return response;
+      });
+      if (!saved) return fresh;
+      event.waitUntil(fresh.catch(() => {}));
+      return saved;
+    }));
   }
 });
