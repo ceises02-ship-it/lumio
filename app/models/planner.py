@@ -26,3 +26,11 @@ class Event(SyncMixin, db.Model):
     day = db.Column(db.Date, nullable=False)
     start_time = db.Column(db.Time)
     end_time = db.Column(db.Time)
+
+
+class StudySession(SyncMixin, db.Model):
+    user_id = db.Column(db.String(36), db.ForeignKey("user.id"), nullable=False, index=True)
+    subject_id = db.Column(db.String(36), db.ForeignKey("subject.id"))
+    started_at = db.Column(db.DateTime(timezone=True), nullable=False)
+    ended_at = db.Column(db.DateTime(timezone=True), nullable=False)
+    focused_seconds = db.Column(db.Integer, nullable=False)

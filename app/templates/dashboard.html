@@ -1,0 +1,18 @@
+{% extends "page.html" %}
+{% block main %}
+<p id="status" role="status"></p>
+<section class="banner">
+  <h2 id="greeting" data-name="{{ current_user.display_name }}">Welcome</h2>
+  <p>Small steps today make exam week calmer.</p>
+  <a class="button" href="{{ url_for('main.page', slug='timer') }}">Start studying</a>
+</section>
+<div class="stats">
+  <a class="stat lavender" href="{{ url_for('main.page', slug='assignments') }}">📝 Upcoming assignments<b id="upcoming">–</b></a>
+  <a class="stat rose" href="{{ url_for('main.page', slug='calendar') }}">🎓 Next exam<b id="exam">–</b><small id="countdown"></small></a>
+  <a class="stat sage" href="{{ url_for('main.page', slug='timer') }}">⏱️ Study time, last 7 days<b id="time">–</b></a>
+  <a class="stat lavender" href="{{ url_for('main.page', slug='assignments') }}">✅ Tasks completed<b id="done">–</b></a>
+</div>
+<section class="card"><h2>📌 Deadlines</h2><ul class="rows" id="deadlines"></ul></section>
+<section class="card"><h2>📅 Today’s schedule</h2><ul class="rows" id="today"></ul></section>
+<script type="module" src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

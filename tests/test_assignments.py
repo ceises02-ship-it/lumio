@@ -38,3 +38,12 @@ def test_events(app):
     assert client.post("/api/events", json=exam).status_code == 201
     assert client.post("/api/events", json={**exam, "end_time": "08:00"}).status_code == 400
     assert len(client.get("/api/events").get_json()) == 1
+
+
+def test_session_saved_once(app):
+    client = student(app, "d@example.com")
+    session = {"id": "12345678-1234-4234-8234-123456789abc", "focused_seconds": 600,
+               "started_at": "2027-01-01T08:00:00Z", "ended_at": "2027-01-01T08:10:00Z"}
+    assert client.post("/api/sessions", json=session).status_code == 201
+    assert client.post("/api/sessions", json=session).status_code == 200  # retry
+    assert len(client.get("/api/sessions").get_json()) == 1

@@ -1,0 +1,29 @@
+{% extends "page.html" %}
+{% block main %}
+<p id="status" role="status"></p>
+<section class="card timer" data-user="{{ current_user.id }}">
+  <h2 id="phase">Focus</h2>
+  <p id="clock" role="timer">30:00</p>
+  <progress id="bar" max="1" value="0" aria-label="Time completed"></progress>
+  <p>
+    <button class="button" type="button" id="toggle">Start</button>
+    <button class="button" type="button" id="finish">Finish and save</button>
+    <button class="button" type="button" id="reset">Reset</button>
+  </p>
+</section>
+<form id="setup" class="card">
+  <label>Focus length <select class="input" name="duration">
+    <option value="10">10 minutes</option><option value="30" selected>30 minutes</option>
+    <option value="60">1 hour</option><option value="custom">Custom</option>
+  </select></label>
+  <label>Custom minutes <input class="input" type="number" name="custom" min="1" max="240" value="25"></label>
+  <label>Break minutes <input class="input" type="number" name="rest" min="1" max="60" value="5"></label>
+  <label><input type="checkbox" name="auto" checked> Start breaks automatically</label>
+  <label>Subject <select class="input" name="subject_id"></select></label>
+</form>
+<section class="card">
+  <h2 id="total">Total study time</h2>
+  <ul id="list"></ul>
+</section>
+<script type="module" src="{{ url_for('static', filename='js/timer.js') }}"></script>
+{% endblock %}

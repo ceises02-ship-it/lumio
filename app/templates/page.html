@@ -6,9 +6,11 @@
   <nav class="sidebar" id="sidebar" aria-label="Main">
     <p class="brand">Lumio<small>Learn. Focus. Grow.</small></p>
     <ul>
+      {% set icons = {"dashboard": "🏠", "calendar": "📅", "assignments": "📝", "timer": "⏱️", "notes": "📒",
+                      "study-smarter": "💡", "progress": "📈", "reminders": "🔔", "settings": "⚙️"} %}
       {% for key, item in pages.items() %}
       <li><a href="{{ url_for('main.page', slug=key) }}"
-             {% if key == slug %}aria-current="page"{% endif %}>{{ item[0] }}</a></li>
+             {% if key == slug %}aria-current="page"{% endif %}><span aria-hidden="true">{{ icons[key] }}</span> {{ item[0] }}</a></li>
       {% endfor %}
     </ul>
   </nav>

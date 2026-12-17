@@ -1,6 +1,6 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text);
-  font: 1rem/1.6 var(--font); overflow-wrap: anywhere; }
+  font: 1rem/1.6 var(--font); overflow-wrap: break-word; }
 h1, h2 { line-height: 1.2; margin: 0; }
 h1 { font-size: 1.5rem; }
 h2 { font-size: 1.2rem; }
@@ -66,3 +66,43 @@ main label { display: block; margin-bottom: .75rem; }
 .tag { color: var(--navy); background: var(--lavender); border-radius: .25rem; overflow: hidden; }
 .tag.exam, .tag.due { background: var(--rose); }
 .tag.study { background: var(--sage); }
+
+.timer { text-align: center; }
+#clock { font-size: clamp(3rem, 15vw, 6rem); margin: .5rem 0; font-variant-numeric: tabular-nums; }
+progress { width: 100%; accent-color: var(--sage); }
+
+[hidden] { display: none !important; }
+.input:disabled { opacity: .45; }
+
+/* Phone fix: keep button words whole and let the title take the free space. */
+.button, .menu { white-space: nowrap; font-weight: 600; }
+.topbar h1 { flex: 1; min-width: 0; }
+.account span { max-width: 10rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shell > div { min-width: 0; }
+
+h1 { font-size: clamp(1.35rem, 5vw, 2rem); }
+.banner { background: linear-gradient(120deg, var(--lavender), var(--rose)); color: var(--navy);
+  border-radius: 1.25rem; padding: 1.5rem; margin-bottom: var(--space); }
+.banner h2 { font-size: clamp(1.5rem, 6vw, 2.2rem); }
+.banner .button { background: var(--navy); color: var(--white); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: .75rem; margin-bottom: var(--space); }
+.stat { display: flex; flex-direction: column; gap: .25rem; padding: 1rem; border-radius: 1rem;
+  color: var(--navy); text-decoration: none; font-size: .9rem; transition: transform .15s; }
+.stat b { font-size: 2rem; line-height: 1.2; margin-top: auto; }
+.stat:hover { transform: translateY(-3px); }
+.lavender { background: var(--lavender); }
+.rose { background: var(--rose); }
+.sage { background: var(--sage); }
+.card { border-top-color: var(--lavender); box-shadow: 0 6px 20px rgb(38 53 74 / .08); }
+.rows { list-style: none; padding: 0; }
+.rows li { padding: .6rem .8rem; margin-top: .5rem; border-radius: .6rem;
+  border-left: .35rem solid var(--rose); background: var(--bg); }
+
+@media (max-width: 30rem) {
+  .account span { display: none; }
+  .topbar { gap: .5rem; padding: .75rem; }
+  .button, .menu { padding: .5rem .7rem; font-size: .9rem; }
+  main:not(.landing) { padding: 0 .75rem .75rem; }
+  .card { padding: .85rem; }
+}

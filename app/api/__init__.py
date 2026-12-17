@@ -1,4 +1,5 @@
-from datetime import date, time
+import uuid
+from datetime import date, datetime, time, timezone
 
 from flask import Blueprint, abort, request
 from flask_login import current_user
@@ -6,7 +7,7 @@ from sqlalchemy.orm.exc import StaleDataError
 from werkzeug.exceptions import HTTPException
 
 from ..extensions import db
-from ..models import Assignment, Event, Subject, utcnow
+from ..models import Assignment, Event, StudySession, Subject, utcnow
 
 bp = Blueprint("api", __name__)
 
@@ -184,3 +185,43 @@ def change_event(record_id):
         fill_event(e, data)
     db.session.commit()
     return event_json(e)
+
+
+def session_json(s):
+    # SQLite drops the time zone, so add UTC back before sending.
+    ended = s.ended_at if s.ended_at.tzinfo else s.ended_at.replace(tzinfo=timezone.utc)
+    return {"id": s.id, "subject_id": s.subject_id, "ended_at": ended.isoformat(),
+            "focused_seconds": s.focused_seconds}
+
+
+@bp.get("/sessions")
+def list_sessions():
+    rows = db.session.scalars(mine(StudySession).order_by(StudySession.ended_at.desc()))
+    return [session_json(s) for s in rows]
+
+
+@bp.post("/sessions")
+def add_session():
+    data = body()
+    try:
+        session_id = str(uuid.UUID(str(data.get("id"))))
+        started, ended = (datetime.fromisoformat(str(data.get(k))).astimezone(timezone.utc)
+                          for k in ("started_at", "ended_at"))
+        seconds = int(data.get("focused_seconds"))
+    except (ValueError, TypeError):
+        abort(400, "Invalid session.")
+    if not (0 < seconds <= 4 * 60 * 60 and seconds <= (ended - started).total_seconds() + 5):
+        abort(400, "Invalid study time.")
+    existing = db.session.get(StudySession, session_id)
+    if existing:  # a retry of a save that already arrived
+        if existing.user_id != current_user.id:
+            abort(409, "Could not save this session.")
+        return session_json(existing)
+    subject_id = data.get("subject_id") or None
+    if subject_id:
+        get_mine(Subject, subject_id)
+    s = StudySession(id=session_id, user_id=current_user.id, subject_id=subject_id,
+                     started_at=started, ended_at=ended, focused_seconds=seconds)
+    db.session.add(s)
+    db.session.commit()
+    return session_json(s), 201
