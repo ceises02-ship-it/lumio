@@ -1,0 +1,12 @@
+{% extends "page.html" %}
+{% block main %}
+<p id="status" role="status"></p>
+<form class="card" id="reminder-form">
+  <label>Remind me to <input class="input" name="title" maxlength="120" required></label>
+  <label>When <input class="input" type="datetime-local" name="remind_at" required></label>
+  <button class="button">Add reminder</button>
+</form>
+<section class="card"><h2>My reminders</h2><ul class="rows" id="list"></ul></section>
+<section class="card"><h2>Coming up in 3 days</h2><ul class="rows" id="soon"></ul></section>
+<script type="module" src="{{ url_for('static', filename='js/reminders.js') }}"></script>
+{% endblock %}

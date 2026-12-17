@@ -117,3 +117,15 @@ summary { font-weight: 600; font-size: 1.15rem; cursor: pointer; }
   gap: 0 var(--space); align-items: start; }
 .note-body { white-space: pre-wrap; }
 .rows .button { margin-right: .5rem; }
+
+.bars { display: grid; grid-template-columns: repeat(7, 1fr); align-items: end; gap: .4rem;
+  text-align: center; font-size: .8rem; margin-top: 1rem; }
+.bars i { display: block; background: var(--sage); border-radius: .4rem .4rem 0 0; }
+.notice { display: block; margin: 0 var(--space) .75rem; padding: .75rem 1rem;
+  background: var(--rose); color: var(--navy); border-radius: var(--radius); }
+
+progress.goal { appearance: none; height: 1.25rem; border: 0; border-radius: 1rem;
+  overflow: hidden; background: var(--lavender); margin-bottom: 1rem; }
+progress.goal::-webkit-progress-bar { background: var(--lavender); }
+progress.goal::-webkit-progress-value { background: var(--sage); }
+progress.goal::-moz-progress-bar { background: var(--sage); }

@@ -24,6 +24,8 @@
         <button class="button">Log out</button>
       </form>
     </header>
+    <a class="notice" id="notice" href="{{ url_for('main.page', slug='reminders') }}" hidden></a>
+    <script type="module" src="{{ url_for('static', filename='js/notify.js') }}"></script>
     <main id="content" tabindex="-1">
       {% block main %}
       <section class="card">

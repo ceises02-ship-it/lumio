@@ -7,7 +7,7 @@ from sqlalchemy.orm.exc import StaleDataError
 from werkzeug.exceptions import HTTPException
 
 from ..extensions import db
-from ..models import Assignment, Event, Note, StudySession, Subject, utcnow
+from ..models import Assignment, Event, Goal, Note, Reminder, StudySession, Subject, utcnow
 
 bp = Blueprint("api", __name__)
 
@@ -270,3 +270,53 @@ def change_note(record_id):
         fill_note(n, data)
     db.session.commit()
     return note_json(n)
+
+
+@bp.route("/goal", methods=["GET", "PUT"])
+def goal():
+    record = db.session.scalar(mine(Goal))
+    if request.method == "PUT":
+        try:
+            minutes = int(body().get("target_minutes"))
+        except (ValueError, TypeError):
+            abort(400, "Enter a number of hours.")
+        if not 30 <= minutes <= 6000:
+            abort(400, "Choose between 0.5 and 100 hours.")
+        record = record or Goal(user_id=current_user.id)
+        record.target_minutes = minutes
+        db.session.add(record)
+        db.session.commit()
+    return {"target_minutes": record.target_minutes if record else None}
+
+
+def reminder_json(r):
+    return {"id": r.id, "version": r.version, "title": r.title,
+            "remind_at": r.remind_at.strftime("%Y-%m-%dT%H:%M")}
+
+
+@bp.get("/reminders")
+def list_reminders():
+    rows = db.session.scalars(mine(Reminder).filter_by(dismissed_at=None).order_by(Reminder.remind_at))
+    return [reminder_json(r) for r in rows]
+
+
+@bp.post("/reminders")
+def add_reminder():
+    data = body()
+    try:
+        when = datetime.fromisoformat(str(data.get("remind_at"))).replace(tzinfo=None)
+    except ValueError:
+        abort(400, "Choose a date and time.")
+    r = Reminder(user_id=current_user.id, title=text(data, "title", 120), remind_at=when)
+    db.session.add(r)
+    db.session.commit()
+    return reminder_json(r), 201
+
+
+@bp.delete("/reminders/<record_id>")
+def dismiss_reminder(record_id):
+    r, data = get_mine(Reminder, record_id), body()
+    check_version(r, data)
+    r.dismissed_at = utcnow()
+    db.session.commit()
+    return reminder_json(r)

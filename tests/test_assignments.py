@@ -54,3 +54,12 @@ def test_notes_are_private(app):
     note = {"title": "Week 1", "body": "Hello", "month": "2027-02"}
     assert a.post("/api/notes", json=note).status_code == 201
     assert student(app, "f@example.com").get("/api/notes").get_json() == []
+
+
+def test_goal_and_reminder(app):
+    client = student(app, "g@example.com")
+    assert client.put("/api/goal", json={"target_minutes": 600}).get_json()["target_minutes"] == 600
+    new = {"title": "Revise", "remind_at": "2027-03-01T10:00"}
+    item = client.post("/api/reminders", json=new).get_json()
+    client.delete(f"/api/reminders/{item['id']}", json=item)
+    assert client.get("/api/reminders").get_json() == []
