@@ -1,5 +1,5 @@
-from flask import Blueprint, abort, current_app, render_template
-from flask_login import login_required
+from flask import Blueprint, abort, current_app, redirect, render_template, url_for
+from flask_login import current_user, login_required
 
 bp = Blueprint("main", __name__)
 
@@ -19,6 +19,8 @@ PAGES = {
 
 @bp.get("/")
 def landing():
+    if current_user.is_authenticated:
+        return redirect(url_for("main.page", slug="dashboard"))
     return render_template("landing.html")
 
 

@@ -1,10 +1,56 @@
 {% extends "base.html" %}
+{% block title %}Lumio · Learn. Focus. Grow.{% endblock %}
 {% block content %}
-<main class="landing">
-  <h1>Lumio</h1>
-  <p class="tagline">Learn. Focus. Grow.</p>
-  <p>One place for your assignments, study time and notes. We are still building it.</p>
-  <a class="button" href="{{ url_for('auth.register') }}">Create account</a>
-  <a href="{{ url_for('auth.login') }}">Log in</a>
+<header class="site-nav">
+  <a class="logo" href="#top">🌱 Lumio</a>
+  <nav aria-label="Site">
+    <a class="hide-small" href="#features">Features</a>
+    <a class="hide-small" href="#how">How it works</a>
+    <a href="{{ url_for('auth.login') }}">Log in</a>
+    <a class="button" href="{{ url_for('auth.register') }}">Sign up</a>
+  </nav>
+</header>
+<main class="home" id="top">
+  <section class="hero">
+    <div>
+      <h1>Your studies, finally in one place.</h1>
+      <p class="lead">Lumio keeps your assignments, exams, study time and notes together, so you always know what to do next.</p>
+      <a class="button big" href="{{ url_for('auth.register') }}">Get started, it’s free</a>
+      <a class="plain" href="#features">See what’s inside</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">{% include "_art.html" %}</div>
+  </section>
+
+  <section class="band">
+    <h2>Sound familiar?</h2>
+    <p class="lead">Deadlines in one place, exam dates in another, notes scattered across documents, and no idea how much you really study. Lumio brings it all together.</p>
+  </section>
+
+  <section id="features">
+    <h2>Everything a student needs</h2>
+    <div class="feature-grid">
+      <article class="card"><h3>Assignments</h3><p>Add work by subject, set a priority and tick it off when it’s done.</p></article>
+      <article class="card"><h3>Calendar</h3><p>Exams, classes and study sessions, with your deadlines on it too.</p></article>
+      <article class="card"><h3>Study timer</h3><p>Focus while a plant grows, then rest with a coffee break.</p></article>
+      <article class="card"><h3>Notes</h3><p>Keep notes by subject and month, and search them in a second.</p></article>
+      <article class="card"><h3>Progress</h3><p>Set a weekly goal and watch your study streak build.</p></article>
+      <article class="card"><h3>Study Smarter</h3><p>Six proven methods, explained step by step.</p></article>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>1</b><span>Create your free account.</span></li>
+      <li><b>2</b><span>Add your subjects, assignments and exams.</span></li>
+      <li><b>3</b><span>Study with the timer and watch yourself grow.</span></li>
+    </ol>
+  </section>
+
+  <section class="cta">
+    <h2>Ready to feel on top of things?</h2>
+    <a class="button big" href="{{ url_for('auth.register') }}">Create my account</a>
+  </section>
 </main>
+<footer class="site-footer">© 2026 Lumio · A student project · <a href="{{ url_for('auth.login') }}">Log in</a></footer>
 {% endblock %}
