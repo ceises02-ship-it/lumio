@@ -42,12 +42,17 @@
         <input id="search" type="search" placeholder="Search Lumio" aria-label="Search your assignments, notes and events" autocomplete="off">
         <ul id="results" hidden></ul>
       </div>
+      <div class="bell-wrap">
+        <button class="bell" id="bell" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notes-panel">
+          <svg class="icon"><use href="#i-reminders"/></svg><span class="count-badge" id="bell-count" hidden>0</span>
+        </button>
+        <div class="notes-panel" id="notes-panel" hidden><h2>Notifications</h2><ul id="notes-list"></ul></div>
+      </div>
       <a class="account" href="{{ url_for('auth.settings') }}#profile" aria-label="Edit my profile">
         <span class="avatar" aria-hidden="true">{{ current_user.display_name[:1] | upper }}</span>
         <span>{{ current_user.display_name }}</span>
       </a>
     </header>
-    <a class="notice" id="notice" href="{{ url_for('main.page', slug='reminders') }}" hidden></a>
     <script type="module" src="{{ url_for('static', filename='js/notify.js') }}"></script>
     <script type="module" src="{{ url_for('static', filename='js/search.js') }}"></script>
     <main id="content" tabindex="-1">

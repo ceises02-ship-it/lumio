@@ -364,3 +364,20 @@ html { scroll-behavior: smooth; }
   .fit .quick a { padding: .6rem .25rem; }
   .fit .sidebar { height: 100vh; overflow-y: auto; }
 }
+
+/* Notification bell */
+.bell-wrap { position: relative; }
+.bell { position: relative; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer;
+  box-shadow: 0 4px 14px light-dark(rgb(38 53 74 / .08), transparent); }
+.count-badge { position: absolute; top: -.2rem; right: -.2rem; min-width: 1.2rem; padding: 0 .3rem; border-radius: 1rem;
+  background: #D9667A; color: #fff; font-size: .7rem; line-height: 1.2rem; text-align: center; }
+.notes-panel { position: absolute; z-index: 7; right: 0; top: 120%; width: min(22rem, 88vw); padding: 1rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 10px 30px rgb(0 0 0 / .18); }
+.notes-panel h2 { font-size: 1rem; margin-bottom: .5rem; }
+.notes-panel ul { list-style: none; margin: 0; padding: 0; max-height: 18rem; overflow-y: auto; }
+.notes-panel li { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .5rem .6rem;
+  margin-top: .3rem; border-radius: .6rem; border-left: .3rem solid var(--tile-rose); background: var(--bg); }
+.notes-panel a { text-decoration: none; }
+.notes-panel button { border: 0; border-radius: .5rem; padding: .25rem .5rem; cursor: pointer;
+  background: var(--tile-lavender); color: var(--tile-text); font: inherit; font-size: .8rem; }
