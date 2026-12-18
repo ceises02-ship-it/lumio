@@ -22,7 +22,7 @@ def app():
 
 def test_pages_respond(app):
     client = app.test_client()
-    assert client.get("/").status_code == 200
+    assert client.get("/", follow_redirects=True).status_code == 200
     assert client.get("/api/health").get_json() == {"status": "ok"}
 
 

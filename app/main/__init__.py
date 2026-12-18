@@ -21,7 +21,8 @@ PAGES = {
 def landing():
     if current_user.is_authenticated:
         return redirect(url_for("main.page", slug="dashboard"))
-    return render_template("landing.html")
+    # Visitors land straight on the login page; landing.html is kept for later.
+    return redirect(url_for("auth.login"))
 
 
 # The service worker must be served from the root to cover the whole site.

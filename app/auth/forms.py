@@ -23,6 +23,11 @@ class RegisterForm(FlaskForm):
     submit = SubmitField("Create account")
 
 
+class ProfileForm(FlaskForm):
+    display_name = StringField("Name", validators=[DataRequired(), Length(max=80)])
+    submit = SubmitField("Save profile")
+
+
 class PasswordForm(FlaskForm):
     current = PasswordField("Current password", validators=[DataRequired(), Length(max=128)])
     new = PasswordField("New password (at least 10 characters)",

@@ -1,18 +1,49 @@
 {% extends "page.html" %}
+{% macro tile(name) %}<span class="tile"><svg class="icon"><use href="#i-{{ name }}"/></svg></span>{% endmacro %}
+{% block shellclass %}fit{% endblock %}
 {% block main %}
 <p id="status" role="status"></p>
 <section class="banner">
-  <h2 id="greeting" data-name="{{ current_user.display_name }}">Welcome</h2>
-  <p>Small steps today make exam week calmer.</p>
-  <a class="button" href="{{ url_for('main.page', slug='timer') }}">Start studying</a>
+  <div>
+    <h2 id="greeting" data-name="{{ current_user.display_name }}">Welcome</h2>
+    <p>Stay focused and make today count!</p>
+    <a class="button" href="{{ url_for('main.page', slug='timer') }}">Start studying</a>
+  </div>
+  <svg class="banner-art" viewBox="0 0 260 120" aria-hidden="true">
+    <rect x="70" y="84" width="150" height="26" rx="5" fill="#9DB89A"/><rect x="82" y="58" width="130" height="26" rx="5" fill="#B7A8F2"/><rect x="94" y="32" width="112" height="26" rx="5" fill="#E9BFC2"/>
+    <path d="M30 60h38l-5 48H35z" fill="#F7F5F0" stroke="#26354A" stroke-width="2"/><rect x="28" y="52" width="42" height="9" rx="4" fill="#C9877F"/>
+    <path d="M49 94l-8-8a5 5 0 0 1 8-6a5 5 0 0 1 8 6z" fill="#E9A0A8"/>
+  </svg>
+  <p class="script">You’ve got this!</p>
 </section>
 <div class="stats">
-  <a class="stat lavender" href="{{ url_for('main.page', slug='assignments') }}">📝 Upcoming assignments<b id="upcoming">–</b></a>
-  <a class="stat rose" href="{{ url_for('main.page', slug='calendar') }}">🎓 Next exam<b id="exam">–</b><small id="countdown"></small></a>
-  <a class="stat sage" href="{{ url_for('main.page', slug='timer') }}">⏱️ Study time, last 7 days<b id="time">–</b></a>
-  <a class="stat lavender" href="{{ url_for('main.page', slug='assignments') }}">✅ Tasks completed<b id="done">–</b></a>
+  <a class="stat" href="{{ url_for('main.page', slug='assignments') }}">{{ tile("assignments") }}<span>Upcoming assignments<b id="upcoming">–</b><small>View details →</small></span></a>
+  <a class="stat" href="{{ url_for('main.page', slug='calendar') }}">{{ tile("exam") }}<span>Next exam<b id="exam">–</b><small id="exam-small">View details →</small></span></a>
+  <a class="stat" href="{{ url_for('main.page', slug='timer') }}">{{ tile("timer") }}<span>Study time, last 7 days<b id="time">–</b><small>Start the timer →</small></span></a>
+  <a class="stat" href="{{ url_for('main.page', slug='assignments') }}">{{ tile("check") }}<span>Tasks completed<b id="done">–</b><progress id="done-bar" max="1" value="0" aria-label="Tasks completed"></progress></span></a>
 </div>
-<section class="card"><h2>📌 Deadlines</h2><ul class="rows" id="deadlines"></ul></section>
-<section class="card"><h2>📅 Today’s schedule</h2><ul class="rows" id="today"></ul></section>
+<div class="dash">
+  <section class="panel"><h2>Upcoming assignments &amp; deadlines</h2><ul class="rows" id="deadlines"></ul></section>
+  <section class="panel"><h2>Next exam</h2>
+    <p id="exam-name">No exam on your calendar.</p>
+    <div class="count" id="count" hidden><span><b id="cd">0</b>Days</span><span><b id="ch">0</b>Hours</span><span><b id="cm">0</b>Mins</span></div>
+  </section>
+  <section class="panel"><h2>Today’s schedule</h2><ul class="timeline" id="today"></ul></section>
+  <section class="panel"><h2 id="cal-title">Calendar</h2>
+    <div class="mini" id="mini"></div>
+    <p class="legend"><i class="d study"></i> Study session <i class="d exam"></i> Exam <i class="d due"></i> Assignment due</p>
+  </section>
+  <section class="panel"><h2>Quick access</h2>
+    <div class="quick">
+      <a href="{{ url_for('main.page', slug='timer') }}"><svg class="icon big-icon"><use href="#i-timer"/></svg>Study timer</a>
+      <a href="{{ url_for('main.page', slug='notes') }}"><svg class="icon big-icon"><use href="#i-notes"/></svg>My notes</a>
+      <a href="{{ url_for('main.page', slug='study-smarter') }}"><svg class="icon big-icon"><use href="#i-study-smarter"/></svg>Study smarter</a>
+    </div>
+  </section>
+  <section class="panel"><h2>Assignment progress</h2>
+    <div class="ring-row"><div class="donut" id="donut"><b id="pct">0%</b></div>
+    <ul class="key"><li><i class="d study"></i> Done <b id="lg-done">0%</b></li><li><i class="d due"></i> To do <b id="lg-todo">0%</b></li><li><i class="d exam"></i> Overdue <b id="lg-late">0%</b></li></ul></div>
+  </section>
+</div>
 <script type="module" src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 {% endblock %}

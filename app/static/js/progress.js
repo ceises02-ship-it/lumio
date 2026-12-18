@@ -41,7 +41,9 @@ async function load() {
   const minutes = week.reduce((sum, d) => sum + d.minutes, 0);
   if (goal.target_minutes) {
     $("#goal-form").elements.hours.value = goal.target_minutes / 60;
-    $("#goal-bar").value = Math.min(1, minutes / goal.target_minutes);
+    const share = Math.min(100, (minutes / goal.target_minutes) * 100);
+    $("#goal-ring").style.background = `conic-gradient(#8FD0A6 0 ${share}%, var(--tile-lavender) ${share}% 100%)`;
+    $("#goal-pct").textContent = `${Math.round(share)}%`;
     const toGo = goal.target_minutes - Math.floor(minutes);
     $("#goal-text").textContent = toGo > 0
       ? `You studied ${nice(minutes)} in the last 7 days. ${nice(toGo)} to go to reach ${nice(goal.target_minutes)}.`

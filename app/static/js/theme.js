@@ -15,6 +15,12 @@
   });
 })();
 
+// Offline support runs only on the live site. On this laptop it would show old files while developing.
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/sw.js").catch(() => { /* the site still works without it */ });
+  if (["localhost", "127.0.0.1"].includes(location.hostname)) {
+    navigator.serviceWorker.getRegistrations().then((list) => list.forEach((r) => r.unregister()));
+    caches.keys().then((keys) => keys.forEach((k) => caches.delete(k)));
+  } else {
+    navigator.serviceWorker.register("/sw.js").catch(() => { /* the site still works without it */ });
+  }
 }

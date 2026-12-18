@@ -1,6 +1,14 @@
 {% extends "page.html" %}
 {% block main %}
 {% for message in get_flashed_messages() %}<p role="alert">{{ message }}</p>{% endfor %}
+<form class="card" id="profile" method="post" action="{{ url_for('auth.change_profile') }}">
+  <h2>My profile</h2>
+  <div class="avatar big-avatar" aria-hidden="true">{{ current_user.display_name[:1] | upper }}</div>
+  {{ profile_form.hidden_tag() }}
+  <label>{{ profile_form.display_name.label.text }} {{ profile_form.display_name(class="input") }}</label>
+  <p class="muted">{{ current_user.email }}</p>
+  {{ profile_form.submit(class="button") }}
+</form>
 <section class="card">
   <h2>🎨 Appearance</h2>
   <label>Theme <select class="input" id="theme">

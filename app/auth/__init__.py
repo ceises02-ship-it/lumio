@@ -6,7 +6,7 @@ from flask_login import current_user, login_required, login_user, logout_user
 from ..extensions import db, limiter
 from ..main import PAGES
 from ..models import Assignment, Event, Goal, Note, Reminder, StudySession, Subject, User
-from .forms import DeleteForm, LoginForm, PasswordForm, RegisterForm
+from .forms import DeleteForm, LoginForm, PasswordForm, ProfileForm, RegisterForm
 
 bp = Blueprint("auth", __name__)
 
@@ -67,7 +67,21 @@ OWNED = (Assignment, Event, Note, StudySession, Reminder, Goal, Subject)  # Subj
 @login_required
 def settings():
     return render_template("settings.html", pages=PAGES, slug="settings", title="Settings",
+                           profile_form=ProfileForm(display_name=current_user.display_name),
                            password_form=PasswordForm(), delete_form=DeleteForm())
+
+
+@bp.post("/settings/profile")
+@login_required
+def change_profile():
+    form = ProfileForm()
+    if form.validate_on_submit() and form.display_name.data.strip():
+        current_user.display_name = form.display_name.data.strip()
+        db.session.commit()
+        flash("Profile saved.")
+    else:
+        flash("Profile not saved. Enter a name of up to 80 characters.")
+    return redirect(url_for("auth.settings") + "#profile")
 
 
 @bp.post("/settings/password")

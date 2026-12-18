@@ -3,6 +3,7 @@ from datetime import date, datetime, time, timezone
 
 from flask import Blueprint, abort, request
 from flask_login import current_user
+from sqlalchemy import or_
 from sqlalchemy.orm.exc import StaleDataError
 from werkzeug.exceptions import HTTPException
 
@@ -320,3 +321,21 @@ def dismiss_reminder(record_id):
     r.dismissed_at = utcnow()
     db.session.commit()
     return reminder_json(r)
+
+
+@bp.get("/search")
+def search():
+    q = request.args.get("q", "").strip()[:50]
+    if len(q) < 2:
+        return []
+    safe = q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    like = f"%{safe}%"
+    plan = ((Assignment, "Assignment", "assignments", [Assignment.title]),
+            (Event, "Event", "calendar", [Event.title]),
+            (Note, "Note", "notes", [Note.title, Note.body]))
+    found = []
+    for model, kind, slug, columns in plan:
+        condition = or_(*[c.ilike(like, escape="\\") for c in columns])
+        for row in db.session.scalars(mine(model).where(condition).limit(5)):
+            found.append({"kind": kind, "title": row.title, "url": f"/{slug}"})
+    return found

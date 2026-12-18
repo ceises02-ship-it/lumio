@@ -1,31 +1,55 @@
 {% extends "base.html" %}
 {% block title %}{{ title }} · Lumio{% endblock %}
 {% block content %}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-assignments" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><path d="M12 14v-4M9 3h6"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM9 8h6"/></symbol>
+  <symbol id="i-study-smarter" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/></symbol>
+  <symbol id="i-progress" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></symbol>
+  <symbol id="i-reminders" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-exam" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21V11M12 12C12 7 8 5 4 5c0 5 3 7 8 7zM12 10c0-4 3-6 8-6 0 5-3 7-8 6z"/></symbol>
+</svg>
 <a class="skip" href="#content">Skip to content</a>
-<div class="shell">
+<div class="shell {% block shellclass %}{% endblock %}">
   <nav class="sidebar" id="sidebar" aria-label="Main">
-    <p class="brand">Lumio<small>Learn. Focus. Grow.</small></p>
+    <p class="brand"><svg class="icon big-icon"><use href="#i-sprout"/></svg>Lumio<small>Learn · Focus · Grow</small></p>
     <ul>
-      {% set icons = {"dashboard": "🏠", "calendar": "📅", "assignments": "📝", "timer": "⏱️", "notes": "📒",
-                      "study-smarter": "💡", "progress": "📈", "reminders": "🔔", "settings": "⚙️"} %}
       {% for key, item in pages.items() %}
       <li><a href="{{ url_for('main.page', slug=key) }}"
-             {% if key == slug %}aria-current="page"{% endif %}><span aria-hidden="true">{{ icons[key] }}</span> {{ item[0] }}</a></li>
+             {% if key == slug %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-{{ key }}"/></svg> {{ item[0] }}</a></li>
       {% endfor %}
     </ul>
+    <form class="logout" method="post" action="{{ url_for('auth.logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit"><svg class="icon"><use href="#i-logout"/></svg> Log out</button>
+    </form>
   </nav>
   <div>
     <header class="topbar">
-      <button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button>
+      <button class="menu" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Show or hide the menu"><svg class="icon"><use href="#i-menu"/></svg></button>
       <h1>{{ title }}</h1>
-      <form class="account" method="post" action="{{ url_for('auth.logout') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="search" role="search">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="Search Lumio" aria-label="Search your assignments, notes and events" autocomplete="off">
+        <ul id="results" hidden></ul>
+      </div>
+      <a class="account" href="{{ url_for('auth.settings') }}#profile" aria-label="Edit my profile">
+        <span class="avatar" aria-hidden="true">{{ current_user.display_name[:1] | upper }}</span>
         <span>{{ current_user.display_name }}</span>
-        <button class="button">Log out</button>
-      </form>
+      </a>
     </header>
     <a class="notice" id="notice" href="{{ url_for('main.page', slug='reminders') }}" hidden></a>
     <script type="module" src="{{ url_for('static', filename='js/notify.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/search.js') }}"></script>
     <main id="content" tabindex="-1">
       {% block main %}
       <section class="card">

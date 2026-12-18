@@ -81,3 +81,13 @@ def test_install_files(app):
     client = app.test_client()
     for url in ("/sw.js", "/offline", "/static/manifest.webmanifest", "/static/icons/icon-192.png"):
         assert client.get(url).status_code == 200
+
+
+def test_search_and_profile(app):
+    client = student(app, "s@example.com")
+    client.post("/api/notes", json={"title": "Networks", "body": "tcp", "month": "2027-01"})
+    found = client.get("/api/search?q=netw").get_json()
+    assert found[0]["kind"] == "Note"
+    assert student(app, "t@example.com").get("/api/search?q=netw").get_json() == []
+    client.post("/settings/profile", data={"display_name": "Charlene"})
+    assert "Charlene" in client.get("/settings").get_data(as_text=True)
