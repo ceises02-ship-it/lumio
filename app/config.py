@@ -14,6 +14,12 @@ class Config:
     SQLALCHEMY_DATABASE_URI = database_url()
     # Replace old connections instead of testing one before every request.
     SQLALCHEMY_ENGINE_OPTIONS = {"pool_recycle": 240}
+    # Email sending (see the Brevo steps). Without MAIL_SERVER the link is printed instead.
+    MAIL_SERVER = os.environ.get("MAIL_SERVER")
+    MAIL_PORT = int(os.environ.get("MAIL_PORT", "587"))
+    MAIL_USERNAME = os.environ.get("MAIL_USERNAME")
+    MAIL_PASSWORD = os.environ.get("MAIL_PASSWORD")
+    MAIL_SENDER = os.environ.get("MAIL_SENDER")
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
     SESSION_COOKIE_SECURE = bool(os.environ.get("RENDER"))

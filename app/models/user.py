@@ -1,4 +1,5 @@
 import uuid
+from datetime import datetime, timezone
 
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
@@ -16,6 +17,16 @@ class User(UserMixin, db.Model):
     display_name = db.Column(db.String(80), nullable=False)
     password_hash = db.Column(db.String(255), nullable=False)
     created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utcnow)
+
+    email_verified_at = db.Column(db.DateTime(timezone=True))
+
+    @property
+    def is_verified(self):
+        if self.email_verified_at:
+            return True
+        # Accounts made before verification existed are treated as verified.
+        made = self.created_at if self.created_at.tzinfo else self.created_at.replace(tzinfo=timezone.utc)
+        return made < datetime(2026, 12, 20, tzinfo=timezone.utc)
 
     def set_password(self, password):
         self.password_hash = hasher.hash(password)  # the password itself is never stored

@@ -38,3 +38,8 @@ class PasswordForm(FlaskForm):
 class DeleteForm(FlaskForm):
     password = PasswordField("Your password", validators=[DataRequired(), Length(max=128)])
     submit = SubmitField("Delete my account forever")
+
+
+class ResendForm(FlaskForm):
+    email = EmailField("Your email", filters=[clean_email], validators=[DataRequired(), Email()])
+    submit = SubmitField("Send me a new link")

@@ -17,6 +17,7 @@ def student(app, email):
     client = app.test_client()
     client.post("/register", data={"display_name": "S", "email": email,
                                    "password": "long-enough-password"})
+    client.get(app.extensions["outbox"][-1]["link"])  # click the email link
     return client
 
 

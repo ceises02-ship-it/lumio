@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Check your email · Lumio{% endblock %}
+{% block content %}
+<main class="auth">
+  <section class="auth-form">
+    <a class="logo" href="{{ url_for('auth.login') }}">🌱 Lumio</a>
+    <h1>Check your email</h1>
+    <p class="muted">We sent you a link to confirm your address. Click it to start using Lumio. It works for 24 hours, and it may land in your spam folder.</p>
+    {% for message in get_flashed_messages() %}<p role="alert">{{ message }}</p>{% endfor %}
+    <form method="post" action="{{ url_for('auth.resend') }}" novalidate>
+      {{ form.hidden_tag() }}
+      <p>{{ form.email.label }}{{ form.email(class="input") }}</p>
+      {{ form.submit(class="button wide") }}
+    </form>
+    <p class="muted"><a href="{{ url_for('auth.login') }}">Back to log in</a></p>
+  </section>
+  <section class="auth-art" aria-hidden="true">
+    {% include "_art.html" %}
+    <p>Plan it. Focus on it. Watch yourself grow.</p>
+  </section>
+</main>
+{% endblock %}
