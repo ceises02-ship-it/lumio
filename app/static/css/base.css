@@ -148,7 +148,6 @@ progress.goal::-webkit-progress-value { background: light-dark(#A8BDA5, #8FD0A6)
 .bars i { background: light-dark(#A8BDA5, #8FD0A6); }
 
 /* Motion */
-@view-transition { navigation: auto; }
 main:not(.landing) > * { animation: rise .45s ease both; }
 main > :nth-child(3) { animation-delay: .08s; }
 main > :nth-child(4) { animation-delay: .16s; }
@@ -210,7 +209,6 @@ main > :nth-child(n+5) { animation-delay: .24s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
-  @view-transition { navigation: none; }
 }
 
 /* Landing page */

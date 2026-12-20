@@ -14,7 +14,7 @@
           {% for error in field.errors %}<small role="alert">{{ error }}</small>{% endfor %}</p>
       {% endfor %}
       <p class="options">
-        <label><input type="checkbox" onclick="document.querySelector('#password').type = this.checked ? 'text' : 'password'"> Show password</label>
+        <label><input type="checkbox" id="show-password"> Show password</label>
         {% if form.remember is defined %}<label>{{ form.remember() }} Remember me</label>{% endif %}
       </p>
       {{ form.submit(class="button wide") }}
@@ -29,4 +29,5 @@
     <p>Plan it. Focus on it. Watch yourself grow.</p>
   </section>
 </main>
+<script type="module" src="{{ url_for('static', filename='js/auth.js') }}"></script>
 {% endblock %}

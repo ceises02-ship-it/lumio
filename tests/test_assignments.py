@@ -91,3 +91,9 @@ def test_search_and_profile(app):
     assert student(app, "t@example.com").get("/api/search?q=netw").get_json() == []
     client.post("/settings/profile", data={"display_name": "Charlene"})
     assert "Charlene" in client.get("/settings").get_data(as_text=True)
+
+
+def test_security_headers(app):
+    headers = app.test_client().get("/login").headers
+    assert "script-src 'self'" in headers["Content-Security-Policy"]
+    assert headers["X-Content-Type-Options"] == "nosniff"
