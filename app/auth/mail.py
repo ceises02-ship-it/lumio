@@ -1,6 +1,7 @@
 import json
 import smtplib
 import ssl
+import urllib.error
 import urllib.request
 from email.message import EmailMessage
 
@@ -20,8 +21,12 @@ def send_with_brevo_api(to, subject, body):
         "https://api.brevo.com/v3/smtp/email", data=payload, method="POST",
         headers={"api-key": config["BREVO_API_KEY"], "content-type": "application/json",
                  "accept": "application/json"})
-    with urllib.request.urlopen(request, timeout=10):  # raises an error if Brevo refuses
-        pass
+    try:
+        with urllib.request.urlopen(request, timeout=10):
+            pass
+    except urllib.error.HTTPError as error:
+        # Brevo explains why it refused (the reply never contains your key).
+        raise RuntimeError(f"Brevo refused the email: {error.code} {error.read()[:300]!r}") from None
 
 
 def send_with_smtp(to, subject, body):
@@ -40,7 +45,7 @@ def send_with_smtp(to, subject, body):
 def send_email(to, subject, body, link=None):
     app = current_app
     if app.testing:  # tests read the link from here instead of sending anything
-        app.extensions.setdefault("outbox", []).append({"to": to, "link": link})
+        app.extensions.setdefault("outbox", []).append({"to": to, "subject": subject, "link": link})
     elif app.config.get("BREVO_API_KEY"):
         send_with_brevo_api(to, subject, body)
     elif app.config.get("MAIL_SERVER"):

@@ -1,3 +1,5 @@
+import hmac
+
 from dotenv import load_dotenv
 from flask import Flask
 from werkzeug.middleware.proxy_fix import ProxyFix
@@ -30,8 +32,12 @@ def create_app(overrides=None):
     from .models import User
 
     @login_manager.user_loader
-    def load_user(user_id):
-        return db.session.get(User, user_id)
+    def load_user(value):
+        user_id, _, fingerprint = value.partition(":")
+        user = db.session.get(User, user_id)
+        if user and fingerprint and hmac.compare_digest(user.fingerprint(), fingerprint):
+            return user
+        return None  # the password changed since this login, or an old-style session
 
     @app.after_request
     def security_headers(response):

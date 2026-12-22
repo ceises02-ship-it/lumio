@@ -19,6 +19,7 @@
       </p>
       {{ form.submit(class="button wide") }}
     </form>
+    {% if title == "Log in" %}<p class="muted"><a href="{{ url_for('auth.forgot') }}">Forgot password?</a></p>{% endif %}
     <p class="muted">
       {% if title == "Log in" %}Don’t have an account? <a href="{{ url_for('auth.register') }}">Sign up</a>
       {% else %}Already registered? <a href="{{ url_for('auth.login') }}">Log in</a>{% endif %}

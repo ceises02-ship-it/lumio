@@ -43,3 +43,14 @@ class DeleteForm(FlaskForm):
 class ResendForm(FlaskForm):
     email = EmailField("Your email", filters=[clean_email], validators=[DataRequired(), Email()])
     submit = SubmitField("Send me a new link")
+
+
+class ForgotForm(FlaskForm):
+    email = EmailField("Your email", filters=[clean_email], validators=[DataRequired(), Email()])
+    submit = SubmitField("Send reset link")
+
+
+class ResetForm(FlaskForm):
+    password = PasswordField("New password (at least 10 characters)",
+                             validators=[DataRequired(), Length(min=10, max=128)])
+    submit = SubmitField("Change password")

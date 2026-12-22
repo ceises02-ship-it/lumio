@@ -1,3 +1,4 @@
+import hashlib
 import uuid
 from datetime import datetime, timezone
 
@@ -27,6 +28,13 @@ class User(UserMixin, db.Model):
         # Accounts made before verification existed are treated as verified.
         made = self.created_at if self.created_at.tzinfo else self.created_at.replace(tzinfo=timezone.utc)
         return made < datetime(2026, 12, 20, tzinfo=timezone.utc)
+
+    def fingerprint(self):
+        # Changes whenever the password changes, which ends sessions and reset links made before.
+        return hashlib.sha256(self.password_hash.encode()).hexdigest()[:16]
+
+    def get_id(self):
+        return f"{self.id}:{self.fingerprint()}"
 
     def set_password(self, password):
         self.password_hash = hasher.hash(password)  # the password itself is never stored

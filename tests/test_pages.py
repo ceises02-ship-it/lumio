@@ -56,3 +56,34 @@ def test_bad_link_is_refused(app):
     link = app.extensions["outbox"][-1]["link"]
     client.get(link[:-3] + "xyz")  # a tampered link
     assert client.get("/dashboard").status_code == 302
+
+
+def test_password_reset_flow(app):
+    client = app.test_client()
+    client.post("/register", data=DETAILS)
+    confirm(app, client)
+    other_device = app.test_client()
+    other_device.post("/login", data=DETAILS)
+    assert other_device.get("/dashboard").status_code == 200
+    client.post("/logout")
+
+    client.post("/forgot", data={"email": DETAILS["email"]})
+    link = app.extensions["outbox"][-1]["link"]
+    assert "/reset/" in link
+    client.post(link, data={"password": "brand-new-password"})
+    assert other_device.get("/dashboard").status_code == 302  # the old login ended
+    client.post("/login", data={**DETAILS, "password": "brand-new-password"})
+    assert client.get("/dashboard").status_code == 200
+
+    client.post("/logout")
+    client.post(link, data={"password": "someone-elses-attempt"})  # a used link
+    client.post("/login", data={**DETAILS, "password": "someone-elses-attempt"})
+    assert client.get("/dashboard").status_code == 302
+
+
+def test_forgot_does_not_reveal_accounts(app):
+    client = app.test_client()
+    before = len(app.extensions.get("outbox", []))
+    response = client.post("/forgot", data={"email": "nobody@example.com"})
+    assert response.status_code == 302
+    assert len(app.extensions.get("outbox", [])) == before
