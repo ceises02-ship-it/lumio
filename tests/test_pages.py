@@ -87,3 +87,10 @@ def test_forgot_does_not_reveal_accounts(app):
     response = client.post("/forgot", data={"email": "nobody@example.com"})
     assert response.status_code == 302
     assert len(app.extensions.get("outbox", [])) == before
+
+
+def test_privacy_page_is_public(app):
+    response = app.test_client().get("/privacy")
+    assert response.status_code == 200
+    page = response.get_data(as_text=True).lower()
+    assert "<h1>privacy</h1>" in page and "delete" in page

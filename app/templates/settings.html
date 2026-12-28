@@ -18,6 +18,7 @@
 <section class="card">
   <h2>👤 My account</h2>
   <p>{{ current_user.display_name }} · {{ current_user.email }}</p>
+  <p><a href="{{ url_for('main.privacy') }}">Read our privacy page</a></p>
   <a class="button" href="{{ url_for('auth.export') }}">Download my data</a>
 </section>
 <form class="card" method="post" action="{{ url_for('auth.change_password') }}">

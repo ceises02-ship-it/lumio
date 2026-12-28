@@ -38,6 +38,11 @@ def offline():
     return render_template("offline.html")
 
 
+@bp.get("/privacy")
+def privacy():
+    return render_template("privacy.html", contact=current_app.config.get("MAIL_SENDER"))
+
+
 @bp.get("/<slug>")
 @login_required
 def page(slug):

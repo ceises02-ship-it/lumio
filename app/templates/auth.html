@@ -24,6 +24,7 @@
       {% if title == "Log in" %}Don’t have an account? <a href="{{ url_for('auth.register') }}">Sign up</a>
       {% else %}Already registered? <a href="{{ url_for('auth.login') }}">Log in</a>{% endif %}
     </p>
+    <p class="muted"><a href="{{ url_for('main.privacy') }}">Privacy</a></p>
   </section>
   <section class="auth-art" aria-hidden="true">
     {% include "_art.html" %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Privacy · Lumio{% endblock %}
+{% block content %}
+<main class="legal">
+  <a class="logo" href="{{ url_for('main.landing') }}">🌱 Lumio</a>
+  <h1>Privacy</h1>
+  <p class="muted">Lumio is a student project and is still being tested. This page explains in plain words what it does with your information. Last updated 28 December 2026.</p>
+
+  <h2>What Lumio keeps about you</h2>
+  <ul>
+    <li>Your name and email address.</li>
+    <li>Your password, stored scrambled (hashed), so that nobody, including the developer, can read it.</li>
+    <li>What you add: subjects, assignments, calendar events, notes, study sessions, weekly goal and reminders.</li>
+  </ul>
+
+  <h2>What Lumio does not do</h2>
+  <ul>
+    <li>No adverts, no tracking and no analytics.</li>
+    <li>No selling or sharing your information for marketing.</li>
+    <li>No marketing emails. You only get a confirmation link, password reset links and a notice if your password changes.</li>
+  </ul>
+
+  <h2>Who can see your data</h2>
+  <p>Only you can see your assignments and notes in the app. The developer can technically reach the database to keep the app running, and promises not to read your content.</p>
+
+  <h2>Services Lumio relies on</h2>
+  <ul>
+    <li><strong>Render</strong> runs the website.</li>
+    <li><strong>Neon</strong> stores the database.</li>
+    <li><strong>Brevo</strong> sends the emails, so it sees your email address.</li>
+    <li><strong>Google Fonts</strong> supplies the lettering, so Google can see that your browser asked for it.</li>
+  </ul>
+  <p>These companies run servers that may be in other countries.</p>
+
+  <h2>Cookies and your device</h2>
+  <p>Lumio uses a cookie to keep you logged in, and a longer one if you tick “Remember me”. Your theme choice and timer progress are saved in your browser.</p>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li><strong>Download</strong> everything Lumio holds about you in Settings.</li>
+    <li><strong>Delete</strong> your account in Settings. This erases your account and everything in it for good. Copies can remain for a limited time in the backups and logs of the services above.</li>
+    <li><strong>Change your name</strong> in Settings, and your password there or with “Forgot password”.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <p>{% if contact %}Email <a href="mailto:{{ contact }}">{{ contact }}</a>.{% else %}Contact the developer.{% endif %}</p>
+  <p><a href="{{ url_for('auth.login') }}">Back to Lumio</a></p>
+</main>
+{% endblock %}
