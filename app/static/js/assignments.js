@@ -46,6 +46,7 @@ function edit(a) {
     form.elements[key].value = a[key] ?? "";
   }
   $("#form-title").textContent = "Edit assignment";
+  $("#editor").open = true;
   form.scrollIntoView();
 }
 
@@ -55,7 +56,22 @@ async function load() {
   form.elements.subject_id.replaceChildren(new Option("No subject", ""),
     ...subjects.map((s) => new Option(s.name, s.id)));
   form.elements.subject_id.value = chosen;
+  renderSubjects();
   render();
+}
+
+function renderSubjects() {
+  $("#subjects").replaceChildren(...subjects.map((s) => {
+    const li = make("li", "");
+    li.append(make("span", s.name),
+      button("Rename", () => {
+        const name = prompt("New name for this subject", s.name);
+        if (name && name.trim()) save(() => api(`/subjects/${s.id}`, { method: "PUT", body: { ...s, name } }));
+      }),
+      button("Delete", () => confirm(`Delete "${s.name}"? Its assignments, events and notes are kept.`) &&
+        save(() => api(`/subjects/${s.id}`, { method: "DELETE", body: s }))));
+    return li;
+  }));
 }
 
 async function save(request) {
@@ -81,6 +97,7 @@ form.addEventListener("submit", async (event) => {
 });
 form.addEventListener("reset", () => {
   editing = null;
+  $("#editor").open = false;
   $("#form-title").textContent = "New assignment";
 });
 $("#subject-form").addEventListener("submit", async (event) => {

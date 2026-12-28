@@ -4,8 +4,11 @@
 <form id="subject-form" class="card">
   <label>New subject <input class="input" name="name" maxlength="80" required></label>
   <button class="button">Add subject</button>
+  <ul class="chips" id="subjects"></ul>
 </form>
-<form id="assignment-form" class="card">
+<details class="card" id="editor">
+  <summary>Add an assignment</summary>
+  <form id="assignment-form">
   <h2 id="form-title">New assignment</h2>
   <label>Title <input class="input" name="title" maxlength="120" required></label>
   <label>Description <textarea class="input" name="description" maxlength="2000"></textarea></label>
@@ -17,6 +20,7 @@
   <button class="button">Save</button>
   <button class="button" type="reset">Clear</button>
 </form>
+</details>
 <section class="card">
   <label>Search <input class="input" id="search" type="search"></label>
   <label>Show <select class="input" id="filter">

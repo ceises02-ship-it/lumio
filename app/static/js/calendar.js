@@ -71,6 +71,7 @@ function edit(item) {
     form.elements[key].value = item[key] ?? "";
   }
   $("#form-title").textContent = "Edit event";
+  $("#editor").open = true;
   form.scrollIntoView();
 }
 
@@ -111,6 +112,7 @@ form.addEventListener("submit", async (event) => {
 });
 form.addEventListener("reset", () => {
   editing = null;
+  $("#editor").open = false;
   $("#form-title").textContent = "New event";
 });
 function move(step) {

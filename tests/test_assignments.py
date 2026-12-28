@@ -98,3 +98,17 @@ def test_security_headers(app):
     headers = app.test_client().get("/login").headers
     assert "script-src 'self'" in headers["Content-Security-Policy"]
     assert headers["X-Content-Type-Options"] == "nosniff"
+
+
+def test_rename_and_delete_subject(app):
+    client = student(app, "u@example.com")
+    subject = client.get("/api/subjects").get_json()
+    client.post("/api/subjects", json={"name": "Maths"})
+    subject = client.get("/api/subjects").get_json()[0]
+    assert client.put(f"/api/subjects/{subject['id']}", json={**subject, "name": "Math"}).get_json()["name"] == "Math"
+    item = client.post("/api/assignments", json={"title": "HW", "due_date": "2027-02-01",
+                                                   "priority": "low", "subject_id": subject["id"]}).get_json()
+    fresh = client.get("/api/subjects").get_json()[0]
+    assert client.delete(f"/api/subjects/{subject['id']}", json=fresh).status_code == 200
+    assert client.get("/api/subjects").get_json() == []
+    assert client.get("/api/assignments").get_json()[0]["subject_id"] is None

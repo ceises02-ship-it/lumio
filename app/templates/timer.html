@@ -32,7 +32,9 @@
     <button class="button" type="button" id="reset">Reset</button>
   </p>
 </section>
-<form id="setup" class="card">
+<details class="card">
+  <summary>Timer settings</summary>
+  <form id="setup">
   <label>Focus length <select class="input" name="duration">
     <option value="10">10 minutes</option><option value="30" selected>30 minutes</option>
     <option value="60">1 hour</option><option value="custom">Custom</option>
@@ -42,6 +44,7 @@
   <label><input type="checkbox" name="auto" checked> Start breaks automatically</label>
   <label>Subject <select class="input" name="subject_id"></select></label>
 </form>
+</details>
 <section class="card">
   <h2 id="total">Total study time</h2>
   <ul id="list"></ul>

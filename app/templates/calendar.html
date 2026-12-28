@@ -14,7 +14,9 @@
   <h2 id="day-title"></h2>
   <ul id="list"></ul>
 </section>
-<form id="event-form" class="card">
+<details class="card" id="editor">
+  <summary>Add an event</summary>
+  <form id="event-form">
   <h2 id="form-title">New event</h2>
   <label>Title <input class="input" name="title" maxlength="120" required></label>
   <label>Type <select class="input" name="type">
@@ -28,5 +30,6 @@
   <button class="button">Save</button>
   <button class="button" type="reset">Clear</button>
 </form>
+</details>
 <script type="module" src="{{ url_for('static', filename='js/calendar.js') }}"></script>
 {% endblock %}

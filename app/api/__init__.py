@@ -72,6 +72,22 @@ def list_subjects():
     return [{"id": s.id, "name": s.name, "version": s.version} for s in rows]
 
 
+@bp.route("/subjects/<record_id>", methods=["PUT", "DELETE"])
+def change_subject(record_id):
+    s, data = get_mine(Subject, record_id), body()
+    check_version(s, data)
+    if request.method == "DELETE":
+        s.soft_delete()
+        # Keep the student's work; it just loses its subject label.
+        for model in (Assignment, Event, Note, StudySession):
+            db.session.execute(db.update(model).where(
+                model.user_id == current_user.id, model.subject_id == s.id).values(subject_id=None))
+    else:
+        s.name = text(data, "name", 80)
+    db.session.commit()
+    return {"id": s.id, "name": s.name, "version": s.version}
+
+
 @bp.post("/subjects")
 def add_subject():
     subject = Subject(user_id=current_user.id, name=text(body(), "name", 80))
