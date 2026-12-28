@@ -10,25 +10,25 @@
   {{ profile_form.submit(class="button") }}
 </form>
 <section class="card">
-  <h2>🎨 Appearance</h2>
+  <h2>Appearance</h2>
   <label>Theme <select class="input" id="theme">
     <option value="system">Same as my device</option><option value="light">Light</option><option value="dark">Dark</option>
   </select></label>
 </section>
 <section class="card">
-  <h2>👤 My account</h2>
+  <h2>My account</h2>
   <p>{{ current_user.display_name }} · {{ current_user.email }}</p>
   <p><a href="{{ url_for('main.privacy') }}">Read our privacy page</a></p>
   <a class="button" href="{{ url_for('auth.export') }}">Download my data</a>
 </section>
 <form class="card" method="post" action="{{ url_for('auth.change_password') }}">
-  <h2>🔒 Password</h2>
+  <h2>Password</h2>
   {{ password_form.hidden_tag() }}
   <label>{{ password_form.current.label.text }} {{ password_form.current(class="input") }}</label>
   <label>{{ password_form.new.label.text }} {{ password_form.new(class="input") }}</label>
   {{ password_form.submit(class="button") }}
 </form>
-<details class="card">
+<details class="card danger">
   <summary>Delete account</summary>
   <p>This removes your account and everything in it. It cannot be undone.</p>
   <form method="post" action="{{ url_for('auth.delete_account') }}">

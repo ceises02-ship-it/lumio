@@ -439,3 +439,10 @@ progress::-moz-progress-bar { background: light-dark(#8FB39A, #8FD0A6); border-r
   .stat .tile { width: 2.4rem; height: 2.4rem; }
   .stat > span { width: 100%; }
 }
+
+/* Messages, status text and danger zone */
+p[role="alert"] { background: var(--tile-rose); color: var(--tile-text); padding: .6rem 1rem; border-radius: .8rem; }
+#status { opacity: .7; font-size: .85rem; margin: 0 0 .5rem; }
+details.danger > summary { color: #B23A52; }
+details.danger .button { background: #B23A52; color: #fff; }
+.muted a { color: inherit; }

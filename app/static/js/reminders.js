@@ -47,6 +47,9 @@ $("#reminder-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.target;
   const data = Object.fromEntries(new FormData(form));
-  if (await save(() => api("/reminders", { method: "POST", body: data }))) form.reset();
+  if (await save(() => api("/reminders", { method: "POST", body: data }))) {
+    form.reset();
+    form.closest("details").open = false;
+  }
 });
 load().catch((error) => { $("#status").textContent = error.message; });
