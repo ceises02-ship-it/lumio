@@ -52,7 +52,8 @@ function render() {
   }
   $("#days").replaceChildren(...cells);
 
-  $("#day-title").textContent = selected;
+  $("#day-title").textContent = new Date(`${selected}T00:00`).toLocaleDateString("en-GB",
+    { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   $("#list").replaceChildren(...itemsOn(selected).map((i) => {
     const li = make("li");
     const time = [i.start_time, i.end_time].filter(Boolean).join(" to ");
@@ -60,6 +61,9 @@ function render() {
     if (!i.deadline) li.append(button("Edit", () => edit(i)),
       button("Delete", () => confirm(`Delete "${i.title}"?`) &&
         save(() => api(`/events/${i.id}`, { method: "DELETE", body: i }))));
+    const actions = make("div", "", "actions");
+    actions.append(...li.querySelectorAll("button"));
+    if (actions.children.length) li.append(actions);
     return li;
   }));
   if (!itemsOn(selected).length) $("#list").append(make("li", "Nothing on this day."));

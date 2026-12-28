@@ -392,3 +392,39 @@ details.card > summary { list-style-position: inside; }
 .legal { max-width: 44rem; margin: 0 auto; padding: 2rem var(--space) 4rem; }
 .legal h1 { margin: 1.5rem 0 .5rem; }
 .legal h2 { margin: 1.75rem 0 .5rem; font-size: 1.15rem; }
+
+/* Calmer forms, lists, calendar and progress bars */
+.input { border: 1px solid light-dark(#E2DDF3, #34304A); background: light-dark(#F7F5FD, #262233);
+  border-radius: .9rem; padding: .7rem .9rem; }
+.input:focus { outline: none; border-color: #8F7FD6; box-shadow: 0 0 0 3px rgb(143 127 214 / .3); }
+main label { font-size: .9rem; font-weight: 500; }
+.toolbar { display: grid; grid-template-columns: 1fr 12rem; gap: 1rem; margin-bottom: .5rem; }
+.toolbar label { margin: 0; }
+
+main ul#list { padding: 0; list-style: none; }
+main ul#list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem 1rem; align-items: center;
+  margin-top: .6rem; padding: .9rem 1rem; border: 1px solid light-dark(#EEEAF8, #2D293C);
+  border-left: .35rem solid var(--tile-lavender); border-radius: .8rem; background: var(--bg); }
+main ul#list > li p { margin: 0; font-size: .9rem; opacity: .8; }
+main ul#list > li.prio-high { border-left-color: #D9667A; }
+main ul#list > li.prio-medium { border-left-color: #B7A8F2; }
+main ul#list > li.prio-low { border-left-color: #8FD0A6; }
+main ul#list > li > .actions { grid-column: 2; grid-row: 1 / span 3; display: flex; gap: .4rem; }
+.actions .button { padding: .35rem .8rem; font-size: .85rem; margin: 0; }
+.actions .button:last-child { background: var(--tile-rose); color: var(--tile-text); }
+@media (max-width: 40rem) {
+  .toolbar { grid-template-columns: 1fr; }
+  main ul#list > li { grid-template-columns: 1fr; }
+  main ul#list > li > .actions { grid-column: 1; grid-row: auto; margin-top: .5rem; }
+}
+
+.day { border: 1px solid light-dark(#E2DDF3, #2D293C); background: var(--surface); }
+.day:hover { background: var(--tile-lavender); color: var(--tile-text); }
+.day[aria-pressed="true"] { border: 2px solid #6650A4; background: light-dark(#F3F0FF, #241F3A); }
+
+progress { appearance: none; display: block; width: 100%; height: .9rem; border: 0; border-radius: 1rem;
+  overflow: hidden; background: light-dark(#E9E5F7, #2D293C); }
+progress::-webkit-progress-bar { background: transparent; }
+progress::-webkit-progress-value { background: light-dark(#8FB39A, #8FD0A6); border-radius: 1rem; }
+progress::-moz-progress-bar { background: light-dark(#8FB39A, #8FD0A6); border-radius: 1rem; }
+.stat progress { height: .5rem; }

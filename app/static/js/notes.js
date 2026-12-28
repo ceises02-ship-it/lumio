@@ -34,6 +34,9 @@ function render() {
       }),
       button("Delete", () => confirm(`Delete "${n.title}"?`) &&
         save(() => api(`/notes/${n.id}`, { method: "DELETE", body: n }))));
+    const actions = make("div", "", "actions");
+    actions.append(...li.querySelectorAll("button"));
+    li.append(actions);
     return li;
   }));
   if (!rows.length) $("#list").append(make("li", "No notes to show."));

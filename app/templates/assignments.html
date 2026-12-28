@@ -22,10 +22,12 @@
 </form>
 </details>
 <section class="card">
+  <div class="toolbar">
   <label>Search <input class="input" id="search" type="search"></label>
   <label>Show <select class="input" id="filter">
     <option value="open">To do</option><option value="done">Completed</option><option value="all">All</option>
   </select></label>
+  </div>
   <ul id="list"></ul>
 </section>
 <script type="module" src="{{ url_for('static', filename='js/assignments.js') }}"></script>

@@ -26,6 +26,7 @@ function render() {
     (show === "all" || a.completed === (show === "done")));
   $("#list").replaceChildren(...rows.map((a) => {
     const li = document.createElement("li");
+    li.className = `prio-${a.priority}`;
     const subject = subjects.find((s) => s.id === a.subject_id)?.name ?? "No subject";
     li.append(make("strong", a.title),
       make("p", `${subject} · due ${a.due_date} · ${a.priority} priority`),
@@ -35,6 +36,9 @@ function render() {
       button("Edit", () => edit(a)),
       button("Delete", () => confirm(`Delete "${a.title}"?`) &&
         save(() => api(`/assignments/${a.id}`, { method: "DELETE", body: a }))));
+    const actions = make("div", "", "actions");
+    actions.append(...li.querySelectorAll("button"));
+    li.append(actions);
     return li;
   }));
   if (!rows.length) $("#list").append(make("li", "No assignments to show."));
