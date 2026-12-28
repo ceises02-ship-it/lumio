@@ -428,3 +428,14 @@ progress::-webkit-progress-bar { background: transparent; }
 progress::-webkit-progress-value { background: light-dark(#8FB39A, #8FD0A6); border-radius: 1rem; }
 progress::-moz-progress-bar { background: light-dark(#8FB39A, #8FD0A6); border-radius: 1rem; }
 .stat progress { height: .5rem; }
+
+/* Drop-down panels must sit above the page content */
+.topbar { z-index: 20; }
+@media (min-width: 48.01rem) { .topbar { position: relative; } }
+
+/* Summary cards on medium and small screens: icon above the text so words stay whole */
+@media (max-width: 64rem) {
+  .stat { flex-direction: column; align-items: flex-start; gap: .5rem; padding: .8rem; }
+  .stat .tile { width: 2.4rem; height: 2.4rem; }
+  .stat > span { width: 100%; }
+}
